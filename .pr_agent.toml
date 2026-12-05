@@ -5,6 +5,7 @@ ai_timeout = 60  # max 1min runtime per LLM request
 
 [pr_reviewer]
 extra_instructions = """
+You only have max 4 minutes for a review! Be sure to be quick and post your findings before getting terminated! ;
 Ensure the changes follow the style and guidelines of the existing codebase. See also: docs/source/development/*.rst ;
 Always answer as briefly as possible. No introductory phrases. No unnecessary explanation.
 """
