@@ -15,7 +15,7 @@ jobs:
   pr_agent_review:
     if: |
       github.event.issue.pull_request != null &&
-      contains(github.event.comment.body, '/review')
+      startsWith(github.event.comment.body, '/review')
 
     runs-on: ubuntu-latest
     timeout-minutes: 3  # max runtime for a review (including setup)
