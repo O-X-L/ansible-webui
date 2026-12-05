@@ -35,7 +35,7 @@ jobs:
               });
               const isAllowed = allowedLevels.includes(perm.permission);
               core.info(`@${commenter} permission: ${perm.permission} → allowed: ${isAllowed}`);
-              core.setOutput('allowed', isAllowed);   // 👈 the missing line
+              core.setOutput('allowed', isAllowed);
             } catch (error) {
               core.setFailed(`Failed to fetch permissions: ${error.message}`);
             }
