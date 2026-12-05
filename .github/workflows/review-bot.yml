@@ -17,10 +17,11 @@ jobs:
   pr_review_bot:
     if: |
       github.event.issue.pull_request != null &&
-      startsWith(github.event.comment.body, '/review')
+      startsWith(github.event.comment.body, '/review') &&
+      github.event.sender.type != 'Bot'
 
     runs-on: ubuntu-latest
-    timeout-minutes: 5  # max runtime for a review (including setup)
+    timeout-minutes: 10  # max runtime for a review (including setup)
 
     steps:
       - name: Check commenter permissions
@@ -69,7 +70,7 @@ jobs:
 
       - name: Run PR-Agent
         if: steps.perm.outputs.allowed == 'true'
-        uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0  # (pinned to v0.51.0)
+        uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0  # pinned to v0.51.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEEPSEEK_API_KEY: ${{ secrets.PR_REVIEW_BOT_DEEPSEEK_API_KEY }}
