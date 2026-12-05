@@ -18,29 +18,27 @@ jobs:
       contains(github.event.comment.body, '/review')
 
     runs-on: ubuntu-latest
+    timeout-minutes: 3  # max runtime for a review (including setup)
 
     steps:
       - name: Check commenter permissions
-        id: check-permission
+        id: perm
         uses: actions/github-script@v7
         with:
           script: |
-            const commenter = context.actor; // more reliable than payload.comment.user.login
+            const commenter = context.actor;
+            const allowedLevels = ['admin', 'write'];
             try {
               const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 username: commenter,
               });
-              core.info(`User @${commenter} has permission: ${perm.permission}`);
-              const allowed = ['admin', 'write', 'maintain'];
-              if (!allowed.includes(perm.permission)) {
-                core.setFailed(`Permission denied for @${commenter} (level: ${perm.permission})`);
-              } else {
-                core.info(`Permission granted for @${commenter}.`);
-              }
+              const isAllowed = allowedLevels.includes(perm.permission);
+              core.info(`@${commenter} permission: ${perm.permission} → allowed: ${isAllowed}`);
+              core.setOutput('allowed', isAllowed);
             } catch (error) {
-              core.setFailed(`Failed to fetch permissions for @${commenter}: ${error.message}`);
+              core.setFailed(`Failed to fetch permissions: ${error.message}`);
             }
 
       - name: Add comment-feedback emoji => permitted to trigger review-bot
