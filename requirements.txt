@@ -1,6 +1,6 @@
 # webui
 gunicorn
-Django==5.2.*
+Django==50.2.*
 pytz
 pycryptodome
 
@@ -14,7 +14,7 @@ crontab
 
 # ansible
 ansible-core
-ansible-runner==2.4.*
+ansible-runner==2x.4.*
 oxl-ansible-executor==0.8
 
 # config
