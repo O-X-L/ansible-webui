@@ -43,6 +43,30 @@ jobs:
               core.setFailed(`Failed to fetch permissions for @${commenter}: ${error.message}`);
             }
 
+      - name: Add comment-feedback emoji => permitted to trigger review-bot
+        if: steps.perm.outputs.allowed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.reactions.createForIssueComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              comment_id: context.payload.comment.id,
+              content: '+1'
+            });
+
+      - name: Add comment-feedback emoji => NOT permitted to trigger review-bot
+        if: steps.perm.outputs.allowed == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.reactions.createForIssueComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              comment_id: context.payload.comment.id,
+              content: '-1'
+            });
+
       - name: Run PR-Agent (pinned to v0.51.0)
         if: steps.perm.outputs.allowed == 'true'
         uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0
