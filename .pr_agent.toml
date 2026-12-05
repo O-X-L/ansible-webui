@@ -1,7 +1,10 @@
+# see: https://docs.pr-agent.ai/usage-guide/configuration_reference/#config
+
 [config]
 model = 'deepseek/deepseek-v4-pro'
 fallback_models = ['deepseek/deepseek-v4-flash']
 ai_timeout = 60  # max 1min runtime per LLM request
+restricted_mode = true
 
 [pr_reviewer]
 extra_instructions = """
