@@ -1,0 +1,9 @@
+[config]
+model = 'deepseek/deepseek-v4-pro'
+fallback_models = ['deepseek/deepseek-v4-flash']
+
+[pr_reviewer]
+extra_instructions = """
+Ensure the changes follow the style and guidelines of the existing codebase. See also: docs/source/development/*.rst ;
+Always answer as briefly as possible. No introductory phrases. No unnecessary explanation.
+"""
