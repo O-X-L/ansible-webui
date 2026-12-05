@@ -1,0 +1,57 @@
+---
+
+name: PR Review Bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  pr_agent_job:
+    # Run for every /review comment; the next step will decide if the user is allowed.
+    if: >
+      github.event.issue.pull_request != null &&
+      github.event.comment.body == '/review'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check user permission
+        id: perm
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const commenter = context.payload.comment.user.login;
+            const { owner, repo } = context.repo;
+
+            try {
+              const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner,
+                repo,
+                username: commenter,
+              });
+
+              const level = data.permission; // read, triage, write, maintain, admin
+              const allowed = ['write', 'maintain', 'admin'].includes(level);
+
+              core.info(`User ${commenter} has permission: ${level}`);
+              core.setOutput('allowed', allowed);
+            } catch (error) {
+              // If the API call fails (e.g., 404 for an outsider), deny access.
+              core.warning(`Permission check failed: ${error.message}`);
+              core.setOutput('allowed', false);
+            }
+
+      - name: Run PR-Agent (pinned to v0.51.0)
+        if: steps.perm.outputs.allowed == 'true'
+        uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.PR_REVIEW_BOT_DEEPSEEK_API_KEY }}
+          config.model: 'deepseek/deepseek-v4-pro'
+          config.fallback_models: ['deepseek/deepseek-v4-flash']
+          config.restricted_mode: 'true'
