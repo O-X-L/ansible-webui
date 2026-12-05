@@ -25,15 +25,22 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const commenter = context.payload.comment.user.login;
-            const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              username: commenter,
-            });
-            const allowed = ['admin', 'write', 'maintain'];
-            if (!allowed.includes(perm.permission)) {
-              core.setFailed(`User @${commenter} does not have write/admin permission (found: ${perm.permission}).`);
+            const commenter = context.actor; // more reliable than payload.comment.user.login
+            try {
+              const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                username: commenter,
+              });
+              core.info(`User @${commenter} has permission: ${perm.permission}`);
+              const allowed = ['admin', 'write', 'maintain'];
+              if (!allowed.includes(perm.permission)) {
+                core.setFailed(`Permission denied for @${commenter} (level: ${perm.permission})`);
+              } else {
+                core.info(`Permission granted for @${commenter}.`);
+              }
+            } catch (error) {
+              core.setFailed(`Failed to fetch permissions for @${commenter}: ${error.message}`);
             }
 
       - name: Run PR-Agent (pinned to v0.51.0)
@@ -42,6 +49,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEEPSEEK_API_KEY: ${{ secrets.PR_REVIEW_BOT_DEEPSEEK_API_KEY }}
-          config.model: 'deepseek/deepseek-v4-pro'
-          config.fallback_models: "['deepseek/deepseek-v4-flash']"
           config.restricted_mode: 'true'
