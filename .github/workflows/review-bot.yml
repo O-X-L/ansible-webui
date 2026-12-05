@@ -43,5 +43,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEEPSEEK_API_KEY: ${{ secrets.PR_REVIEW_BOT_DEEPSEEK_API_KEY }}
           config.model: 'deepseek/deepseek-v4-pro'
-          config.fallback_models: ['deepseek/deepseek-v4-flash']
+          config.fallback_models: "['deepseek/deepseek-v4-flash']"
           config.restricted_mode: 'true'
