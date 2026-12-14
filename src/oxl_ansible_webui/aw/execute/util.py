@@ -2,7 +2,7 @@ from pathlib import Path
 from string import digits
 from datetime import datetime
 from re import sub as regex_replace
-from random import choice as random_choice
+from secrets import choice as random_choice
 
 from aw.config.main import config
 from aw.utils.util import datetime_w_tz

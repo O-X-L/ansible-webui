@@ -25,6 +25,7 @@ Fixes:
 * Allow removal of the last extra-var in the job-edit view [#117](https://github.com/O-X-L/ansible-webui/issues/117)
 * Fix database-connection leak for long-running jobs [#132](https://github.com/O-X-L/ansible-webui/issues/132)
 * Fix logs-view not opening automatically for "All Jobs" section [#129](https://github.com/O-X-L/ansible-webui/issues/129)
+* Migrated the executor [ansible-runner](https://github.com/ansible/ansible-runner) from mode/driver "pexpect" to "subprocess" [#52](https://github.com/O-X-L/ansible-webui/issues/52)
 
 Chore:
 

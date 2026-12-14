@@ -43,6 +43,7 @@ def ansible_playbook(job: Job, execution: (JobExecution, None)):
         execution = JobExecution(user=None, job=job, comment='Scheduled')
 
     update_status(execution, status='Starting')
+    execution.executor = config['ansible_executor']
 
     time_start = datetime_w_tz()
     path_run = get_path_run()

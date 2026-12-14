@@ -293,6 +293,7 @@ DE = {
     'logs.time_fin_short': 'Ende',
     'logs.command': 'Kommando',
     'logs.executed_by': 'Gestartet durch',
+    'logs.executor': 'Ausführungs-Modul',
     'logs.exec_log_file': 'Ausführung Log-Datei',
     'logs.exec_error_log_file': 'Ausführung Fehler-Log-Datei',
     'logs.repo_log_file': 'Repository Log-Datei',

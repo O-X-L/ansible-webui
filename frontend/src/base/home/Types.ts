@@ -21,6 +21,8 @@ export interface executionType {
     result: number,
     status: number,
     status_name: string,
+    executor: number,
+    executor_name: string,
     log_stdout: string|null,
     log_stdout_url: string|null,
     log_stderr: string|null,

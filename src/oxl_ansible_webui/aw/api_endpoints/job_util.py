@@ -42,6 +42,8 @@ class JobExecutionReadResponse(serializers.ModelSerializer):
     log_stdout_repo = serializers.CharField(required=False)
     log_stdout_repo_url = serializers.CharField(required=False)
     log_stderr_repo = serializers.CharField(required=False)
+    executor = serializers.IntegerField(required=False)
+    executor_name = serializers.CharField(required=False)
 
 
 def get_job_execution_serialized(execution: JobExecution) -> dict:
@@ -57,6 +59,8 @@ def get_job_execution_serialized(execution: JobExecution) -> dict:
     serialized['failed'] = execution.failed
     serialized['error_s'] = None
     serialized['error_m'] = None
+    serialized['executor'] = execution.executor
+    serialized['executor_name'] = execution.executor_name
 
     for logfile in JobExecution.log_file_fields:
         if serialized[logfile] is None or not Path(serialized[logfile]).is_file():

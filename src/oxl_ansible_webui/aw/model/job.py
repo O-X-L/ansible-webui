@@ -20,7 +20,7 @@ from aw.utils.util import get_choice_key_by_value, get_choice_value_by_key, date
 from aw.model.base import JOB_EXEC_STATI_ACTIVE, JOB_EXEC_STATUS_FAILED, JOB_EXEC_STATI_PLAY_ACTIVE, \
     JOB_EXEC_STATUS_STOPPING, JOB_EXEC_STATUS_RUN
 from aw.utils.db_handler import close_old_db_connections
-from aw.model.system import SSHHostkeyFile
+from aw.model.system import SSHHostkeyFile, ANSIBLE_EXECUTOR_CHOICES, ANSIBLE_EXECUTOR_OFFICIAL
 
 
 class JobError(BareModel):
@@ -282,7 +282,7 @@ class JobExecution(BaseJob):
         'id', 'job', 'job_name', 'user', 'user_name', 'result', 'status', 'status_name', 'time_start', 'time_fin',
         'failed', 'error_s', 'error_m', 'log_stdout', 'log_stdout_url', 'log_stderr', 'log_stderr_url', 'job_comment',
         'comment', 'credentials_shared', 'credentials_user', 'command', 'log_stdout_repo', 'log_stderr_repo',
-        'log_stdout_repo_url', 'log_stderr_repo_url',
+        'log_stdout_repo_url', 'log_stderr_repo_url', 'executor', 'executor_name',
     ]
     api_fields_exec = [
         'comment', 'limit', 'verbosity', 'mode_diff', 'mode_check', 'environment_vars', 'tags', 'tags_skip',
@@ -301,6 +301,7 @@ class JobExecution(BaseJob):
         **DEFAULT_NONE,  # execution is created before result is available
     )
     status = models.PositiveSmallIntegerField(default=0, choices=CHOICES_JOB_EXEC_STATUS)
+    executor = models.PositiveSmallIntegerField(choices=ANSIBLE_EXECUTOR_CHOICES, default=ANSIBLE_EXECUTOR_OFFICIAL)
     log_stdout = models.TextField(max_length=300, **DEFAULT_NONE)
     log_stderr = models.TextField(max_length=300, **DEFAULT_NONE)
     log_stdout_repo = models.TextField(max_length=300, **DEFAULT_NONE)
@@ -482,6 +483,14 @@ class JobExecution(BaseJob):
             return None
 
         return self.user.id
+
+    @property
+    def executor_name(self) -> str:
+        for choice in ANSIBLE_EXECUTOR_CHOICES:
+            if choice[0] == self.executor:
+                return choice[1]
+
+        return ''
 
 
 class JobQueue(BareModel):

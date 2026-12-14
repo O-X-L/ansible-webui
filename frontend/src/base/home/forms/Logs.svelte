@@ -97,7 +97,14 @@
     function isInactive() : boolean {
         return finished || !isExecActive || errorCnt > MAX_ERROR_CNT;
     }
-    
+
+    function getExecutorRepoURL(executor: string) : string {
+        if (executor == 'ansible-runner') {
+            return 'https://github.com/ansible/ansible-runner';
+        }
+        return 'https://github.com/O-X-L/ansible-executor';
+    }
+
     function buildUpdateLogsList() {
         if (!open || typeof(document.hidden) !== undefined && document['hidden']) {
             // tab in background
@@ -182,6 +189,14 @@
                 <tr>
                     <td class={classProp}>{t('logs.executed_by')}:</td>
                     <td class={classText}>{exec.user_name ? exec.user_name : '-'}</td>
+                </tr>
+                <tr>
+                    <td class={classProp}>{t('logs.executor')}:</td>
+                    <td class={classText}>
+                        <a href="{getExecutorRepoURL(exec.executor_name)}">
+                            {exec.executor_name}
+                        </a>
+                    </td>
                 </tr>
                 {#if exec.comment}
                     <tr>
