@@ -20,7 +20,7 @@ from aw.utils.util import get_choice_key_by_value, get_choice_value_by_key, date
 from aw.model.base import JOB_EXEC_STATI_ACTIVE, JOB_EXEC_STATUS_FAILED, JOB_EXEC_STATI_PLAY_ACTIVE, \
     JOB_EXEC_STATUS_STOPPING, JOB_EXEC_STATUS_RUN
 from aw.utils.db_handler import close_old_db_connections
-from aw.model.system import SSHHostkeyFile, ANSIBLE_EXECUTOR_CHOICES, ANSIBLE_EXECUTOR_OFFICIAL
+from aw.model.system import SSHHostkeyFile, ANSIBLE_EXECUTOR_CHOICES, ANSIBLE_EXECUTOR_OXL
 
 
 class JobError(BareModel):
@@ -301,7 +301,7 @@ class JobExecution(BaseJob):
         **DEFAULT_NONE,  # execution is created before result is available
     )
     status = models.PositiveSmallIntegerField(default=0, choices=CHOICES_JOB_EXEC_STATUS)
-    executor = models.PositiveSmallIntegerField(choices=ANSIBLE_EXECUTOR_CHOICES, default=ANSIBLE_EXECUTOR_OFFICIAL)
+    executor = models.PositiveSmallIntegerField(choices=ANSIBLE_EXECUTOR_CHOICES, default=ANSIBLE_EXECUTOR_OXL)
     log_stdout = models.TextField(max_length=300, **DEFAULT_NONE)
     log_stderr = models.TextField(max_length=300, **DEFAULT_NONE)
     log_stdout_repo = models.TextField(max_length=300, **DEFAULT_NONE)

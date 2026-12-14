@@ -281,7 +281,13 @@ These settings are also configurable using the WebUI.
 
   Set the Ansible-Executor library to use.
 
-  You can choose between the official `ansible-runner <https://github.com/ansible/ansible-runner>`_ (*Value: 0*) and our own open-source community project `oxl-ansible-executor <https://github.com/O-X-L/ansible-executor>`_ (*Value: 1; has a better integration*).
+  You can choose between:
+
+  * Value :code:`0`: a modified version of the RedHat `ansible-runner <https://github.com/ansible/ansible-runner>`_
+
+  * Value :code:`1`: our own open-source project `oxl-ansible-executor <https://github.com/O-X-L/ansible-executor>`_ (*better integration*)
+
+  Default: :code:`1`
 
 
 * **AW_ENGINE**

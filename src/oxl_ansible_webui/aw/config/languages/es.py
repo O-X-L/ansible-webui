@@ -397,11 +397,12 @@ ES = {
                                         'y debe ser emitido por una CA de confianza',
     'config.form.help.mail_sender': 'Dirección del remitente del correo electrónico que se utilizará para los correos electrónicos de alerta. La opción alternativa es mail-user',
     'config.form.help.mail_transport': 'La asignación de puertos predeterminada es: 25 = Sin cifrar, 465 = SSL, 587 = StartTLS',
-    'config.form.help.ansible_executor': '¿Qué biblioteca se utiliza para ejecutar Ansible?  Puedes elegir entre el '
+    'config.form.help.ansible_executor': '¿Qué biblioteca se utiliza para ejecutar Ansible? '
+                                         'Puedes elegir entre una versión modificada de RedHat '
                                          '<a href="https://github.com/ansible/ansible-runner">ansible-runner</a>, '
-                                         'oficial o nuestro propio proyecto de código abierto de la comunidad, '
-                                         '<a href="https://github.com/O-X-L/ansible-executor">oxl-ansible-executor</a>'
-                                         ' (que ofrece una mejor integración).',
+                                         'o nuestro propio proyecto de código abierto '
+                                         '<a href="https://github.com/O-X-L/ansible-executor">oxl-ansible-executor</a> '
+                                         '(que ofrece una mejor integración).',
     'config.form.help.ansible_executor_engine': '¿Qué motor se debe utilizar para ejecutar Ansible? '
                                                 '¡En contenedores es más seguro que en el equipo local! Actualmente '
                                                 "solo es compatible con 'oxl-ansible-executor'.",

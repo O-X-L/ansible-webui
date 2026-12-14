@@ -60,7 +60,9 @@ Known Issues
 
   * Run Ansible-Runner as `dedicated user <https://github.com/O-X-L/ansible-webui/issues/67>`_ (*not yet implemented in* `Ansible-Runner <https://github.com/ansible/ansible-runner/issues/1350>`_ *and AW*)
 
-  * Run Ansible-Runner with `process-isolation (execution in container) <https://github.com/O-X-L/ansible-webui/issues/71>`_ enabled (*not yet implemented in AW*)
+  * Run Ansible-Runner with `process-isolation (execution in container) <https://github.com/O-X-L/ansible-webui/issues/71>`_ enabled
+
+    Currently only available with the :code:`oxl-ansible-executor` executor-library.
 
   * Run multiple Instances of this lightweight App in separate containers to cleanly separate the access to credentials.
 
@@ -85,7 +87,7 @@ Security considerations this project does take into account:
 
   You can choose between:
 
-  * The official `ansible-runner <https://ansible.readthedocs.io/projects/runner/en/latest/intro>`_ module (using :code:`pexpect` to pass the secrets to Ansible via interactive-prompts and :code:`ssh-agent` to make the SSH-key available only for this session)
+  * A modified version of the RedHat `ansible-runner <https://ansible.readthedocs.io/projects/runner/en/latest/intro>`_ module (using :code:`read-once FIFO/Pipes` to pass the secrets to Ansible and :code:`ssh-agent` to make the SSH-key available only for this session)
 
   * Our `oxl-ansible-executor <https://github.com/O-X-L/ansible-executor>`_ module (using :code:`read-once FIFO/Pipes` to pass the secrets to Ansible and :code:`ssh-agent` to make the SSH-key available only for this session)
 

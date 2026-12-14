@@ -27,6 +27,8 @@ Fixes:
 * Fix logs-view not opening automatically for "All Jobs" section [#129](https://github.com/O-X-L/ansible-webui/issues/129)
 * Migrated the executor [ansible-runner](https://github.com/ansible/ansible-runner) from mode/driver "pexpect" to "subprocess" [#52](https://github.com/O-X-L/ansible-webui/issues/52)
 
+  * Changed default-executor to "oxl-ansible-executor" because of better/cleaner integration.
+
 Chore:
 
 * Migrated Django-Plugin for SAML-authentication [#121](https://github.com/O-X-L/ansible-webui/issues/121)
