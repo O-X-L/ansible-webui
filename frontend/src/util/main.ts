@@ -46,6 +46,18 @@ export function escapeQuotes(data: string) : string {
   return data;
 }
 
+const REDIRECT_HASH_KEY = 'aw_redirect_hash';
+
+export function getStoredRedirectHash() : string {
+  try {
+    const h = sessionStorage.getItem(REDIRECT_HASH_KEY);
+    sessionStorage.removeItem(REDIRECT_HASH_KEY);
+    return h || '';
+  } catch {
+    return '';
+  }
+}
+
 export function redirectTo(url: string) {
   window.location.replace(url);
   location.reload();

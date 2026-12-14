@@ -92,7 +92,20 @@
       }
     }
 
+    function storeRedirectHash() {
+        // capture a requested target-hash (e.g. /a/login/#logs&job=1) for the post-login redirect
+        // NOTE: inlined to avoid importing util/main.js (would break the login-entry chunk)
+        try {
+            const h = window.location.hash;
+            if (h && String(h).trim() != '') {
+                sessionStorage.setItem('aw_redirect_hash', h);
+            }
+        } catch {
+        }
+    }
+
     onMount(() => {
+        storeRedirectHash();
         restoreUsername();
         showBackendFormErrors();
     });

@@ -8,6 +8,7 @@
 
     import { share } from './Share.js';
     import { tq } from '../util/translate.js';
+    import { getStoredRedirectHash } from '../util/main.js';
     import { classTabButton, classTabTitle, classTab, classTabDiv, classTabButtonDiv } from './Style.js';
 
     import Settings from './system/Settings.svelte';
@@ -63,6 +64,12 @@
     }
 
     onMount(() => {
+      // restore a route requested before a login-redirect
+      const storedHash = getStoredRedirectHash();
+      if (storedHash) {
+        window.location.hash = storedHash;
+      }
+
       // restore open tab from URL
       let f = window.location.hash;
       if (f.includes('?')) {
