@@ -8,6 +8,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/api/**'
       - 'requirements.txt'
       - 'requirements_test_backend.txt'
@@ -17,6 +18,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/api/**'
       - 'requirements.txt'
       - 'requirements_test_backend.txt'

@@ -8,6 +8,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/**.yml'
       - 'test/integration/job-exec/**'
       - 'requirements.txt'
@@ -18,6 +19,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/**.yml'
       - 'test/integration/job-exec/**'
       - 'requirements.txt'
