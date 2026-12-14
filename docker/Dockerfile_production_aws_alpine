@@ -34,7 +34,8 @@ FROM oxlorg/ansible-webui-unprivileged:${AW_VERSION}-alpine
 ARG AW_USER=aw
 
 USER root
-RUN pip install --no-cache-dir awscli boto3
+RUN apk add --update --no-cache mandoc groff less && \
+    pip install --no-cache-dir awscli boto3
 
 COPY --from=ssm-builder /go/src/github.com/session-manager-plugin/bin/linux_amd64_plugin/session-manager-plugin \
                         /go/src/github.com/session-manager-plugin/bin/linux_amd64/ssmcli \
