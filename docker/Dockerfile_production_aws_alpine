@@ -34,7 +34,9 @@ FROM oxlorg/ansible-webui-unprivileged:${AW_VERSION}-alpine
 ARG AW_USER=aw
 
 USER root
-RUN apk add --update --no-cache py3-boto3 aws-cli
+RUN apk add --update --no-cache aws-cli && \
+    pip install --no-cache-dir boto3
+
 COPY --from=ssm-builder /go/src/github.com/session-manager-plugin/bin/linux_amd64_plugin/session-manager-plugin \
                         /go/src/github.com/session-manager-plugin/bin/linux_amd64/ssmcli \
                         /usr/bin/
