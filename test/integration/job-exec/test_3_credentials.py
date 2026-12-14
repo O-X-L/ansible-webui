@@ -42,15 +42,23 @@ def test_creds(jid: int = 3):
 
     if AW_EXECUTOR == 'oxl-ansible-executor':
         # we have no way of knowing the random temporary credentials-paths here
-        assert e['command'].startswith('ansible-playbook -i inv/empty.yml -u ')
+        assert e['command'].startswith('ansible-playbook -i inv/empty.yml ')
+        assert f'-u {connect_user}' in e['command']
         assert '--conn-pass-file' in e['command']
+        assert f'--become-user {become_user}' in e['command']
         assert '--become-pass-file' in e['command']
         assert '--vault-pass-file' in e['command']
         assert e['command'].endswith(' play1.yml')
 
     else:
-        assert e['command'] == (f'ansible-playbook --ask-become-pass --become-user {become_user} --ask-pass '
-                                f'--user {connect_user} --ask-vault-pass -i inv/empty.yml play1.yml')
+        # the temporary secret-file paths are random => assert on the flag-structure
+        assert e['command'].startswith('ansible-playbook ')
+        assert f'--user {connect_user}' in e['command']
+        assert '--conn-pass-file' in e['command']
+        assert f'--become-user {become_user}' in e['command']
+        assert '--become-pass-file' in e['command']
+        assert '--vault-pass-file' in e['command']
+        assert e['command'].endswith(' -i inv/empty.yml play1.yml')
 
     assert e['log_stdout'] is not None
     assert Path(e['log_stdout']).is_file()

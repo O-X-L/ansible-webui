@@ -4,6 +4,9 @@ from shutil import rmtree
 
 from helpers import api_request, check_status_until_finished_or_timeout
 
+# git-clone (default git_timeout=30) + scheduler pickup-delay (up to 5s) + playbook
+REPO_TIMEOUT = 60
+
 
 def test_repo_git(jid: int = 4):
     path_repo_base = '/tmp/ansible-webui/repositories'
@@ -42,7 +45,7 @@ def test_repo_git(jid: int = 4):
     )
 
     print('REPO GIT | CHECK')
-    e = check_status_until_finished_or_timeout(jid, 1)
+    e = check_status_until_finished_or_timeout(jid, 1, timeout=REPO_TIMEOUT)
 
     assert e['status_name'] == 'Finished'
     assert e['failed'] is False
@@ -86,7 +89,7 @@ def test_repo_git(jid: int = 4):
     )
 
     print('REPO GIT-ISOLATED | CHECK')
-    e = check_status_until_finished_or_timeout(jid, 2)
+    e = check_status_until_finished_or_timeout(jid, 2, timeout=REPO_TIMEOUT)
 
     assert e['status_name'] == 'Finished'
     assert e['failed'] is False

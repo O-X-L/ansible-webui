@@ -44,10 +44,15 @@ def api_request(location: str, method: str = None, data: dict = None) -> dict:
     return res.json()
 
 
-def _check_job_status_until_not_status_or_timeout(job_id: int, exec_count: int, not_status: list[str]) -> (dict, None):
+def _check_job_status_until_not_status_or_timeout(
+        job_id: int, exec_count: int, not_status: list[str], timeout: int = None,
+) -> (dict, None):
+    if timeout is None:
+        timeout = SINGLE_TIMEOUT
+
     time_start = time()
     e = None
-    while time() - SINGLE_TIMEOUT < time_start:
+    while time() - timeout < time_start:
         res = api_request(f'job/{job_id}?executions=true', 'get')
         assert 'executions' in res and len(res['executions']) == exec_count
         e = res['executions'][0]
@@ -78,11 +83,12 @@ def check_status_until_canceled_or_timeout(job_id: int, exec_count: int) -> (dic
     )
 
 
-def check_status_until_finished_or_timeout(job_id: int, exec_count: int) -> (dict, None):
+def check_status_until_finished_or_timeout(job_id: int, exec_count: int, timeout: int = None) -> (dict, None):
     e = _check_job_status_until_not_status_or_timeout(
         job_id=job_id,
         exec_count=exec_count,
         not_status=['Waiting', 'Starting', 'Running'],
+        timeout=timeout,
     )
 
     if e is not None:
