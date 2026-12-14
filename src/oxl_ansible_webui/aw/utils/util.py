@@ -33,7 +33,10 @@ def datetime_from_db(dt: (datetime, None)) -> (datetime, None):
     if not isinstance(dt, datetime):
         return None
 
-    local_dt = dt.replace(tzinfo=utc).astimezone(config.timezone)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=utc)
+
+    local_dt = dt.astimezone(config.timezone)
     return config.timezone.normalize(local_dt)
 
 
