@@ -15,6 +15,7 @@ src/oxl_ansible_webui/aw/migrations/[0-9]*.py
 .coverage.*
 docker/requirements*.txt
 /.opencode/
+**.pyc
 
 # build
 dist/*.whl
