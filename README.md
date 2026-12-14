@@ -25,7 +25,7 @@ Keep it simple.
 
 ### Local - PIP
 
-Requires Python >=3.10
+Requires Python >=3.11
 
 ```bash
 # install

@@ -77,16 +77,12 @@ jobs:
         env:
           PYTHONUNBUFFERED: 1
 
-      - name: Extract tag name
-        id: version
-        run: echo ::set-output name=TAG_NAME::$(echo $GITHUB_REF | cut -d / -f 3 | cut -c 1-)
-
       - name: Building
         run: |
           git reset --hard
           git ls-files . --exclude-standard --others | grep 'migrations' | xargs --no-run-if-empty rm
 
-          echo "${{ steps.version.outputs.TAG_NAME }}" > VERSION
+          echo $GITHUB_REF | cut -d / -f 3 | cut -c 1- > VERSION
           python3 -m build
         env:
           PYTHONUNBUFFERED: 1
