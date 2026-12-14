@@ -11,7 +11,7 @@ FROM oxlorg/ansible-webui-builder-fe:${AW_VERSION} AS builder
 FROM oxlorg/ansible-webui:${AW_VERSION}-debian
 
 ARG AW_VERSION
-ARG PY_VERSION=3.12
+ARG PY_VERSION=3.13
 ARG AW_UID=8785
 ARG AW_USER=aw
 

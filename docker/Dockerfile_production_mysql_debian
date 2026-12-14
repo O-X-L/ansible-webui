@@ -1,6 +1,6 @@
 ARG AW_VERSION
 
-FROM python:3.12-slim AS builder_mysql
+FROM python:3.13-slim AS builder_mysql
 
 RUN apt-get update && \
     apt-get -y --no-install-recommends install git python3-dev default-libmysqlclient-dev build-essential pkg-config && \
@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir mysqlclient
 
 FROM oxlorg/ansible-webui-unprivileged:${AW_VERSION}-debian
 ARG AW_USER=aw
-ARG PY_VERSION=3.12
+ARG PY_VERSION=3.13
 
 USER root
 
