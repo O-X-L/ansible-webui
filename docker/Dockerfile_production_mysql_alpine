@@ -1,13 +1,13 @@
 ARG AW_VERSION
 
-FROM python:3.12-alpine AS builder_mysql
+FROM python:3.13-alpine AS builder_mysql
 
 RUN apk add --update --no-cache gcc musl-dev mariadb-connector-c mariadb-dev
 RUN pip install --no-cache-dir mysqlclient
 
 FROM oxlorg/ansible-webui-unprivileged:${AW_VERSION}-alpine
 ARG AW_USER=aw
-ARG PY_VERSION=3.12
+ARG PY_VERSION=3.13
 
 USER root
 

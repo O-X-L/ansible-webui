@@ -11,10 +11,9 @@ description = "Basic WebUI for using Ansible"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 keywords = ["ansible", "webui", "automation", "iac"]
-license = {file = "LICENSE.txt"}
+license = "GPL-3.0-or-later"
 classifiers = [
     'Programming Language :: Python :: 3',
-    'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
     'Framework :: Django',
 ]
 dynamic = ["dependencies", "version"]

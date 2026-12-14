@@ -2,9 +2,9 @@ ARG AW_VERSION
 
 FROM oxlorg/ansible-webui-builder-fe:${AW_VERSION} AS builder
 
-FROM python:3.12-slim AS aw
+FROM python:3.13-slim-trixie AS aw
 ARG AW_VERSION
-ARG PY_VERSION=3.12
+ARG PY_VERSION=3.13
 
 RUN apt-get update && \
     apt-get -y --no-install-recommends install git git-lfs openssh-client sshpass xmlsec1 && \
