@@ -1,5 +1,5 @@
 selenium
-blinker<1.8.0
+blinker<1.10.0
 chromedriver-autoinstaller
 requests
 
