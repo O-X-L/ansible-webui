@@ -399,9 +399,10 @@ EN = {
                                         'and must be issued from a trusted CA',
     'config.form.help.mail_sender': 'Mail Sender Address to use for Alert Mails. Fallback is mail-user',
     'config.form.help.mail_transport': 'The default port mapping is: 25 = Unencrypted, 465 = SSL, 587 = StartTLS',
-    'config.form.help.ansible_executor': 'What library is used to execute Ansible. You can choose between the official '
+    'config.form.help.ansible_executor': 'What library is used to execute Ansible. You can choose between '
+                                         'a modified version of the RedHat '
                                          '<a href="https://github.com/ansible/ansible-runner">ansible-runner</a>, '
-                                         'or our own open-source community-project '
+                                         'or our own open-source project '
                                          '<a href="https://github.com/O-X-L/ansible-executor">oxl-ansible-executor</a>'
                                          ' (has a better integration)',
     'config.form.help.ansible_executor_engine': 'What engine should be used to execute Ansible. Containerized is more '

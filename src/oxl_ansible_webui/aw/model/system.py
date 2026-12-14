@@ -21,10 +21,10 @@ MAIL_TRANSPORT_TYPE_CHOICES = [
     (MAIL_TRANSPORT_TYPE_STARTTLS, 'StartTLS'),
 ]
 
-ANSIBLE_EXECUTOR_OFFICIAL = 0  # github.com/ansible/ansible-runner
+ANSIBLE_EXECUTOR_REDHAT = 0  # github.com/ansible/ansible-runner
 ANSIBLE_EXECUTOR_OXL = 1  # github.com/O-X-L/ansible-executor
 ANSIBLE_EXECUTOR_CHOICES = [
-    (ANSIBLE_EXECUTOR_OFFICIAL, 'ansible-runner'),
+    (ANSIBLE_EXECUTOR_REDHAT, 'ansible-runner'),
     (ANSIBLE_EXECUTOR_OXL, 'oxl-ansible-executor'),
 ]
 ANSIBLE_EXECUTOR_ENGINE_LOCAL = 0
@@ -90,7 +90,7 @@ class SystemConfig(BaseModel):
     mail_user = models.TextField(max_length=300, **DEFAULT_NONE)
     _enc_mail_pass = models.TextField(max_length=500, **DEFAULT_NONE)
     ansible_executor = models.PositiveSmallIntegerField(
-        default=ANSIBLE_EXECUTOR_OFFICIAL,
+        default=ANSIBLE_EXECUTOR_OXL,
         choices=ANSIBLE_EXECUTOR_CHOICES,
     )
     ansible_executor_engine = models.PositiveSmallIntegerField(

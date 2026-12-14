@@ -405,11 +405,11 @@ DE = {
                                     'Als Fallback wird der E-Mail Login-Benutzer genutzt',
     'config.form.help.mail_transport': 'Die Standard-Portzuordnung ist: 25 = Unencrypted, 465 = SSL, 587 = StartTLS',
     'config.form.help.ansible_executor': 'Die Library, welche zur Ausführung von Ansible genutzt wird. Zur Auswahl '
-                                         'stehen der der offizielle'
+                                         'stehen eine modifizierte Version des RedHat '
                                          '<a href="https://github.com/ansible/ansible-runner">ansible-runner</a>, '
-                                         'sowie unser eigenes Open-Source Community-Projekt '
+                                         'sowie unser eigenes Open-Source Projekt '
                                          '<a href="https://github.com/O-X-L/ansible-executor">oxl-ansible-executor</a>'
-                                         ' (etwas bessere Integration)',
+                                         ' (hat bessere Integration)',
     'config.form.help.ansible_executor_engine': 'Die Platform, welche zur Ausführung von Ansible genutzt wird. '
                                                 "Containerized ist sicherer als Lokal! Zurzeit nur mit "
                                                 "'oxl-ansible-executor' verfügbar.",

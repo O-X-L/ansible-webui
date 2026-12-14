@@ -72,7 +72,7 @@ If you want to use this Ansible-WebUI as a permanent service that auto-provision
 
 The backend has a built-in scheduler which can run many jobs at a time by utilizing multi-threading.
 
-The actual Ansible-Executions are done in separate processes. (*Logic provided by the official Ansible-Runner module*)
+The actual Ansible-Executions are done in separate processes.
 
 Options for alerting on job-finish/-failure are available - see: `Usage - Alerts <usage_alerts>`_
 
@@ -147,6 +147,9 @@ As Ansible already requires Python3 - we chose it as primary language.
 
 * **Frontend**: `SvelteJS <https://svelte.dev>`_, `TailwindCSS <https://tailwindcss.com/>`_, `Flowbite-Svelte <https://flowbite-svelte.com/>`_ and `ChartJS <https://www.chartjs.org/>`_
 
-* **Ansible Execution**: official `Ansible-Runner <https://ansible.readthedocs.io/projects/runner/en/latest/python_interface/>`_ library
+* **Ansible Execution**:
+
+  * a modified version of the RedHat `Ansible-Runner <https://ansible.readthedocs.io/projects/runner/en/latest/python_interface/>`_ library
+  * our own open-source project `oxl-ansible-executor <https://github.com/O-X-L/ansible-executor>`_ (*better integration*)
 
 Target users are small to medium businesses and Ansible-Users that want a simple UI to run their playbooks.
