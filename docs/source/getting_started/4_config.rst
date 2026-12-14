@@ -142,7 +142,7 @@ Some settings are only available as environmental variables.
 
   The type of database to use. Default: :code:`sqlite`
 
-  Choices: :code:`mysql`, :code:`postgresql`
+  Choices: :code:`mysql`, :code:`psql`
 
   See also: :ref:`Install Notes <administration_service_install_db>`
 

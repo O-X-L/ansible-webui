@@ -6,6 +6,7 @@ from time import sleep
 import traceback
 
 from django.db import connection
+from django.db.utils import OperationalError
 
 from aw.utils.debug import log
 from aw.config.hardcoded import THREAD_JOIN_TIMEOUT
@@ -22,6 +23,7 @@ from aw.utils.db_handler import close_old_db_connections
 class Workload(Thread):
     FAIL_SLEEP = 5
     MAX_CONFIG_INVALID = 3
+    MAX_EXEC_ERRORS = 3
 
     def __init__(
             self, job: Job, manager, name: str, execution: (JobExecution, None),
@@ -39,6 +41,7 @@ class Workload(Thread):
         self.log_name = f"'{self.job.name}' (Job-ID {self.job.id})"
         self.next_execution_time = None
         self.config_invalid = 0
+        self.exec_errors = 0
 
     def stop(self) -> bool:
         log(f"Thread stopping {self.log_name_debug}", level=6)
@@ -64,6 +67,7 @@ class Workload(Thread):
     def run_playbook(self):
         ansible_playbook(job=self.job, execution=self.execution)
 
+    # pylint: disable=R0915
     def run(self, error: bool = False) -> None:
         try:
             if error and is_set(self.execution):
@@ -121,6 +125,7 @@ class Workload(Thread):
 
                     log(f"Starting job {self.log_name_debug}", level=5)
                     self.run_playbook()
+                    self.exec_errors = 0
 
                     break
 
@@ -136,6 +141,14 @@ class Workload(Thread):
             )
             self.run(error=True)
 
+        except OperationalError as err:
+            close_old_db_connections()
+            log(
+                msg=f"Got DB connection error while executing job {self.log_name}: \"{err}\"",
+                level=2,
+            )
+            self._retry_or_stop()
+
         # pylint: disable=W0718
         except Exception as err:
             tb = traceback.format_exc(limit=256)
@@ -143,10 +156,26 @@ class Workload(Thread):
                 msg=f"Got unexpected error while executing job {self.log_name}: \"{err}\"\n{tb}",
                 level=2,
             )
-            self.run(error=True)
+            self._retry_or_stop()
 
         finally:
             connection.close()
+
+    def _retry_or_stop(self) -> None:
+        if self.once:
+            self.stop()
+            return
+
+        self.exec_errors += 1
+        if self.exec_errors < self.MAX_EXEC_ERRORS:
+            self.run(error=True)
+            return
+
+        log(
+            msg=f"Giving up on job {self.log_name} after {self.MAX_EXEC_ERRORS} consecutive errors",
+            level=2,
+        )
+        self.stop()
 
 
 class ThreadManager:
