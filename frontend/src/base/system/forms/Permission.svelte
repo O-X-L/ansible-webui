@@ -4,10 +4,10 @@
     import { CloseCircleSolid, FloppyDiskSolid } from 'flowbite-svelte-icons';
     import {
         Heading, Button, Input, Label, Spinner, Tooltip, Select, Toggle,
-        MultiSelect,  // Modal
     } from 'flowbite-svelte';
 
     import Modal from '../../../flowbite-custom/Modal.svelte';
+    import MultiSelect from '../../../flowbite-custom/MultiSelect.svelte';
 
     import { share } from '../../Share.js';
     import { isSet } from '../../../util/main.js';
