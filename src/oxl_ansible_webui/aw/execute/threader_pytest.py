@@ -8,7 +8,11 @@ def _workload(once=True, manager=None, execution=None):
     return Workload(job=job, manager=manager, name='test-thread', execution=execution, once=once)
 
 
-def test_retry_or_stop_once_stops_immediately():
+def test_retry_or_stop_once_stops_immediately(monkeypatch):
+    from aw.execute import threader as t
+
+    monkeypatch.setattr(t, 'log', Mock())
+
     w = _workload(once=True)
     w.stop = Mock()
 
@@ -18,7 +22,11 @@ def test_retry_or_stop_once_stops_immediately():
     assert w.exec_errors == 0
 
 
-def test_retry_or_stop_scheduled_bounded_retry():
+def test_retry_or_stop_scheduled_bounded_retry(monkeypatch):
+    from aw.execute import threader as t
+
+    monkeypatch.setattr(t, 'log', Mock())
+
     w = _workload(once=False)
     w.stop = Mock()
     w.run = Mock()
