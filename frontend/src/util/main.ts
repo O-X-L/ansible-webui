@@ -1,3 +1,5 @@
+import { baseUrl } from './base.js';
+
 // source: https://github.com/bryc/code/blob/master/jshash/experimental/cyrb53.js
 export function hashString(str: string, seed: number = 0) : number {
   let h1 = 0xdeadbeef ^ seed,
@@ -59,7 +61,7 @@ export function getStoredRedirectHash() : string {
 }
 
 export function redirectTo(url: string) {
-  window.location.replace(url);
+  window.location.replace(baseUrl(url));
   location.reload();
 }
 

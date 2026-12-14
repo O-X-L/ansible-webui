@@ -16,6 +16,7 @@ Features:
 * Make django db-options configurable [#131](https://github.com/O-X-L/ansible-webui/issues/131)
 * Alphabetically sort dropdown-options [#115](https://github.com/O-X-L/ansible-webui/issues/115)
 * Redirect to the initially requested page after login [#129](https://github.com/O-X-L/ansible-webui/issues/129)
+* Enable running the app in a webserver sub-location [#38](https://github.com/O-X-L/ansible-webui/issues/38)
 
 Fixes:
 

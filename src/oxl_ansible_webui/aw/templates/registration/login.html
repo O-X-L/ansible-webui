@@ -4,5 +4,5 @@
     {% include "../snippets/handle-form-errors.html" %}
 
     <div id="login"></div>
-    <script type="module" src="/static/dist/login.js?v={% get_version %}"></script>
+    <script type="module" src="{% get_path_prefix %}/static/dist/login.js?v={% get_version %}"></script>
 {% endblock %}

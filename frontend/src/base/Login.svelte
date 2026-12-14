@@ -6,11 +6,12 @@
     import { share } from './Share.js';
     import { tq } from '../util/translate.js';
     import { getCSRFFormTokenHTML } from '../util/api.js';
+    import { baseUrl } from '../util/base.js';
     import { classBtnLink, classFooterSpacing } from './Style.js';
 
-    const LOGIN_URL_DEFAULT = '/a/login/';
-    const LOGIN_URL_FALLBACK = '/a/login/fallback/';
-    const LOGIN_URL_SAML = '/a/saml/init/';
+    const LOGIN_URL_DEFAULT = baseUrl('/a/login/');
+    const LOGIN_URL_FALLBACK = baseUrl('/a/login/fallback/');
+    const LOGIN_URL_SAML = baseUrl('/a/saml/init/');
 
     let loaded = $state(false);
     let loginTarget = $derived(getLoginURL());

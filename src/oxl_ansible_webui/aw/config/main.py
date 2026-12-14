@@ -79,6 +79,17 @@ class Config:
     def timezone(self) -> BaseTzInfo:
         return timezone(self.timezone_str)
 
+    @property
+    def url_base_prefix(self) -> str:
+        prefix = str(self.get('url_base_prefix') or '').strip().strip('/')
+        if not prefix:
+            return ''
+
+        return f'/{prefix}'
+
+    def path(self, path: str) -> str:
+        return f"{self.url_base_prefix}{path}"
+
     def is_true(self, setting: str, fallback: bool = False) -> bool:
         val = self.get(setting)
         if val is None:

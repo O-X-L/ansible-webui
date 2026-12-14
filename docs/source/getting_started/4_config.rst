@@ -226,6 +226,12 @@ Some settings are only available as environmental variables.
   Optional provide `Django DB-options <https://docs.djangoproject.com/en/6.1/ref/databases/>`_ for MySQL/MariaDB or PSQL. Have to be supplied in JSON-format.
 
 
+* **AW_URL_BASE_PREFIX**
+
+  Optional provide a URL sub-location/prefix to run the web-application under.
+
+  Example: The value "`/example`" results in the login-page location to be "`/example/a/login`"
+
 
 General System Settings
 =======================

@@ -2,5 +2,5 @@
 {% load util %}
 {% block content %}
 <div id="system" class="h-screen"></div>
-<script type="module" src="/static/dist/system.js?v={% get_version %}"></script>
+<script type="module" src="{% get_path_prefix %}/static/dist/system.js?v={% get_version %}"></script>
 {% endblock %}

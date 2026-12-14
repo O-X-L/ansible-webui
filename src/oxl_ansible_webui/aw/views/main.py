@@ -5,6 +5,7 @@ from django.shortcuts import HttpResponse
 from django.urls import path, re_path
 
 from aw.config.hardcoded import LOGIN_PATH
+from aw.config.main import config
 from aw.settings import LOGIN_REDIRECT_URL
 from aw.utils.http import ui_endpoint_wrapper
 from aw.utils.util import get_logo
@@ -21,7 +22,7 @@ def catchall(request) -> HttpResponse:
     if request.user.is_authenticated:
         return redirect(LOGIN_REDIRECT_URL)
 
-    return redirect(LOGIN_PATH)  # will be done by endpoint_wrapper
+    return redirect(config.path(LOGIN_PATH))  # will be done by endpoint_wrapper
 
 
 def not_found(request) -> HttpResponse:

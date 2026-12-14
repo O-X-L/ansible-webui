@@ -29,6 +29,11 @@ sleep 1
 
 ##############################
 
+bash ./scripts/test_sub_location.sh
+sleep 1
+
+##############################
+
 bash ./scripts/test_job_exec.sh
 sleep 1
 
