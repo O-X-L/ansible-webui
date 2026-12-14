@@ -8,7 +8,7 @@ from aw.utils.util import is_set, is_null
 from aw.execute.util import config_error
 from aw.model.job import Job, JobExecution
 from aw.utils.filesystem import write_file_0600
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.model.job_credential import BaseJobCredentials, JobUserCredentials
 from aw.utils.permission import has_credentials_permission, CHOICE_PERMISSION_READ
 
@@ -86,7 +86,7 @@ def get_credentials_to_use(job: Job, execution: JobExecution) -> (BaseJobCredent
     elif job.credentials_needed and is_set(execution.user):
         # get user credentials that match the job credential-category
         if is_set(job.credentials_category):
-            close_old_mysql_connections()
+            close_old_db_connections()
             for user_creds in JobUserCredentials.objects.filter(user=execution.user):
                 if user_creds.category == job.credentials_category:
                     credentials = user_creds
@@ -95,7 +95,7 @@ def get_credentials_to_use(job: Job, execution: JobExecution) -> (BaseJobCredent
         if credentials is None:
             # try to get default user-credentials as a last-resort if the job needs some credentials
             try:
-                close_old_mysql_connections()
+                close_old_db_connections()
                 credentials = JobUserCredentials.objects.filter(user=execution.user).first()
 
             except ObjectDoesNotExist:

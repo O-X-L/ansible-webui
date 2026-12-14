@@ -16,7 +16,7 @@ from aw.utils.util import datetime_from_db
 from aw.settings import get_main_web_address
 from aw.utils.filesystem import write_file_0600
 from aw.model.alert import AlertUser, AlertGroup, AlertGlobal
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 def alert_plugin_wrapper(
@@ -70,7 +70,7 @@ def alert_plugin_wrapper(
     }
 
     try:
-        close_old_mysql_connections()
+        close_old_db_connections()
         user_extended = UserExtended.objects.get(user=user)
         data['user']['phone'] = user_extended.phone
         data['user']['description'] = user_extended.description

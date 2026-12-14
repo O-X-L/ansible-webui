@@ -21,7 +21,7 @@ from aw.config.hardcoded import SECRET_HIDDEN
 from aw.utils.audit import log_audit
 from aw.execute.known_hosts import create_or_update_ssh_hostkeys
 from aw.config.language import LANGUAGE_CHOICES
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 class SystemConfigSettings(BaseResponse):
@@ -262,7 +262,7 @@ class APIUserLanguage(APIView):
             user_extended = UserExtended(user=user)
 
         user_extended.language = language
-        close_old_mysql_connections()
+        close_old_db_connections()
         user_extended.save()
 
         log_audit(user=user, title='Language change', msg='Language changed')

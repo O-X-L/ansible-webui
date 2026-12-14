@@ -5,6 +5,8 @@ from threading import Thread, Event
 from time import sleep
 import traceback
 
+from django.db import connection
+
 from aw.utils.debug import log
 from aw.config.hardcoded import THREAD_JOIN_TIMEOUT
 from aw.model.job import Job, JobExecution
@@ -13,7 +15,7 @@ from aw.utils.handlers import AnsibleConfigError, AnsibleRepositoryError
 from aw.utils.util import get_next_cron_execution_sec, get_next_cron_execution_str, is_set
 from aw.execute.util import update_status
 from aw.model.base import JOB_EXEC_STATUS_FAILED, JOB_EXEC_STATUS_RETRY
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 # pylint: disable=R0912
@@ -63,33 +65,33 @@ class Workload(Thread):
         ansible_playbook(job=self.job, execution=self.execution)
 
     def run(self, error: bool = False) -> None:
-        if error and is_set(self.execution):
-            update_status(self.execution, status=JOB_EXEC_STATUS_RETRY)
-            if self.execution.credentials_tmp is not None:
-                self.execution.credentials_tmp.cleanup_secret(remove_file=True)
-
-        if self.once and self.started:
-            self.stop()
-            return
-
-        if self.stopped:
-            return
-
-        if self.config_invalid >= self.MAX_CONFIG_INVALID:
-            self.next_execution_time = None
-            self.job.enabled = False
-            close_old_mysql_connections()
-            self.job.save()
-            log(msg=f"Disabling job {self.log_name} because of invalid config! Please fix it", level=2)
-            # exit loop because it will always fail; fixing the config will replace this threat instance
-            return
-
-        if error:
-            sleep(self.FAIL_SLEEP)
-
-        self.started = True
-        log(f"Entering runtime of thread {self.log_name_debug}", level=7)
         try:
+            if error and is_set(self.execution):
+                update_status(self.execution, status=JOB_EXEC_STATUS_RETRY)
+                if self.execution.credentials_tmp is not None:
+                    self.execution.credentials_tmp.cleanup_secret(remove_file=True)
+
+            if self.once and self.started:
+                self.stop()
+                return
+
+            if self.stopped:
+                return
+
+            if self.config_invalid >= self.MAX_CONFIG_INVALID:
+                self.next_execution_time = None
+                self.job.enabled = False
+                close_old_db_connections()
+                self.job.save()
+                log(msg=f"Disabling job {self.log_name} because of invalid config! Please fix it", level=2)
+                # exit loop because it will always fail; fixing the config will replace this threat instance
+                return
+
+            if error:
+                sleep(self.FAIL_SLEEP)
+
+            self.started = True
+            log(f"Entering runtime of thread {self.log_name_debug}", level=7)
             if self.once:
                 self.run_playbook()
                 self.stop()
@@ -142,6 +144,9 @@ class Workload(Thread):
                 level=2,
             )
             self.run(error=True)
+
+        finally:
+            connection.close()
 
 
 class ThreadManager:

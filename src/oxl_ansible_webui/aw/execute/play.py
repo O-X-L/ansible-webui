@@ -12,7 +12,7 @@ from aw.model.system import ANSIBLE_EXECUTOR_OXL
 from aw.execute.repository import ExecuteRepository
 from aw.model.job_credential import JobUserTMPCredentials
 from aw.execute.ssh_hostkey import get_ssh_known_hosts_file
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.execute.play_credentials import get_credentials_to_use
 from aw.model.job import Job, JobExecution, JobExecutionResult
 from aw.execute.util import get_path_run, job_logs, update_status
@@ -51,11 +51,11 @@ def ansible_playbook(job: Job, execution: (JobExecution, None)):
     _log_audit(job, execution)
 
     result = JobExecutionResult(time_start=time_start)
-    close_old_mysql_connections()
+    close_old_db_connections()
     result.save()
 
     execution.result = result
-    close_old_mysql_connections()
+    close_old_db_connections()
     execution.save()
 
     log_files = job_logs(job=job, execution=execution)
@@ -70,7 +70,7 @@ def ansible_playbook(job: Job, execution: (JobExecution, None)):
         exec_repo.create_or_update_repository()
         project_dir = exec_repo.get_project_dir()
         executor_kwargs = executor_prep(job=job, execution=execution, path_run=path_run, project_dir=project_dir)
-        close_old_mysql_connections()
+        close_old_db_connections()
         execution.save()
 
         if config['ansible_executor'] == ANSIBLE_EXECUTOR_OXL:

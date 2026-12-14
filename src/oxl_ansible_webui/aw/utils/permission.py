@@ -7,7 +7,7 @@ from aw.model.repository import Repository
 from aw.base import USERS
 from aw.utils.debug import log
 from aw.config.hardcoded import GRP_MANAGER
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 def get_job_if_allowed(user: USERS, job: Job, permission_needed: int) -> (Job, None):
@@ -29,12 +29,12 @@ def _evaluate_permission(permission: JobPermission, user: USERS, permission_need
         return False
 
     # if one of the permissions allows the user
-    close_old_mysql_connections()
+    close_old_db_connections()
     if JobPermissionMemberUser.objects.filter(user=user, permission=permission).exists():
         return True
 
     # if one of the permissions allows a group that the user is a member of
-    close_old_mysql_connections()
+    close_old_db_connections()
     links = JobPermissionMemberGroup.objects.filter(permission=permission)
     if links.exists() and user.groups.filter(name__in=[
         link.group.name for link in links
@@ -68,7 +68,7 @@ def _has_permission(
         return True
 
     # 'all' permissions
-    close_old_mysql_connections()
+    close_old_db_connections()
     for permission in JobPermission.objects.filter(**{permission_attr_all: True}):
         if _evaluate_permission(permission=permission, user=user, permission_needed=permission_needed):
             log(
@@ -104,7 +104,7 @@ def has_job_permission(user: USERS, job: Job, permission_needed: int) -> bool:
         )
         return True
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     return _has_permission(
         permission_links=JobPermissionMapping.objects.filter(job=job),
         permission_needed=permission_needed,
@@ -118,7 +118,7 @@ def has_job_permission(user: USERS, job: Job, permission_needed: int) -> bool:
 def has_credentials_permission(
         user: USERS, credentials: BaseJobCredentials, permission_needed: int,
 ) -> bool:
-    close_old_mysql_connections()
+    close_old_db_connections()
     return _has_permission(
         permission_links=JobCredentialsPermissionMapping.objects.filter(credentials=credentials),
         permission_needed=permission_needed,
@@ -132,7 +132,7 @@ def has_credentials_permission(
 def has_repository_permission(
         user: USERS, repository: Repository, permission_needed: int,
 ) -> bool:
-    close_old_mysql_connections()
+    close_old_db_connections()
     return _has_permission(
         permission_links=JobRepositoryPermissionMapping.objects.filter(repository=repository),
         permission_needed=permission_needed,
@@ -146,7 +146,7 @@ def has_repository_permission(
 def get_viewable_jobs(user: USERS) -> list[Job]:
     jobs_viewable = []
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     for job in Job.objects.all():
         if has_job_permission(user=user, job=job, permission_needed=CHOICE_PERMISSION_READ):
             jobs_viewable.append(job)
@@ -157,7 +157,7 @@ def get_viewable_jobs(user: USERS) -> list[Job]:
 def get_viewable_credentials(user: USERS) -> list[BaseJobCredentials]:
     credentials_viewable = []
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     for credentials in JobSharedCredentials.objects.all():
         if has_credentials_permission(user=user, credentials=credentials, permission_needed=CHOICE_PERMISSION_READ):
             credentials_viewable.append(credentials)
@@ -168,7 +168,7 @@ def get_viewable_credentials(user: USERS) -> list[BaseJobCredentials]:
 def get_viewable_repositories(user: USERS) -> list[Repository]:
     repositories_viewable = []
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     for repository in Repository.objects.all():
         if has_repository_permission(user=user, repository=repository, permission_needed=CHOICE_PERMISSION_READ):
             repositories_viewable.append(repository)
@@ -180,6 +180,6 @@ def has_manager_privileges(user: USERS, kind: str) -> bool:
     if user.is_superuser:
         return True
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     return user.groups.filter(name=GRP_MANAGER[kind]).exists() or \
         user.groups.filter(name=GRP_MANAGER['full']).exists()
