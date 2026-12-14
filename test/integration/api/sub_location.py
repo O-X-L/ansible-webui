@@ -21,7 +21,7 @@ def _fail(msg: str):
 
 def test_api():
     print(f'TESTING GET {BASE_URL}{PREFIX}/api/credentials')
-    response = api.get(f'{BASE_URL}{PREFIX}/api/credentials')
+    response = api.get(f'{BASE_URL}{PREFIX}/api/credentials', timeout=5)
     if not response.ok:
         _fail(f'API not reachable under prefix: {response.status_code} {response.content}')
 
@@ -29,7 +29,7 @@ def test_api():
 def test_login_page():
     url = f'{BASE_URL}{PREFIX}/a/login/'
     print(f'TESTING GET {url}')
-    response = get(url, allow_redirects=False)
+    response = get(url, allow_redirects=False, timeout=5)
     if response.status_code != 200:
         _fail(f'Login page not reachable under prefix: {response.status_code}')
 
@@ -40,7 +40,7 @@ def test_login_page():
 def test_ui_redirect():
     url = f'{BASE_URL}{PREFIX}/ui'
     print(f'TESTING GET {url}')
-    response = get(url, allow_redirects=False)
+    response = get(url, allow_redirects=False, timeout=5)
     if response.status_code != 302:
         _fail(f'UI did not redirect to login: {response.status_code}')
 
@@ -53,7 +53,7 @@ def test_redirect_without_prefix():
     for path in ['/ui', '/_admin/']:
         url = f'{BASE_URL}{path}'
         print(f'TESTING GET {url} (without prefix)')
-        response = get(url, allow_redirects=False)
+        response = get(url, allow_redirects=False, timeout=5)
         if response.status_code != 301:
             _fail(f'Request without prefix did not return 301: {path} ({response.status_code})')
 
