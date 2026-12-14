@@ -5,7 +5,7 @@ from aw.utils.util import is_set
 from aw.model.job import Job
 from aw.model.repository import Repository
 from aw.model.system import SSHHostkeys
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 def _get_and_create_custom_known_hosts_file(job_repo: (Job, Repository), path_run: Path) -> (None, str, Path):
@@ -16,7 +16,7 @@ def _get_and_create_custom_known_hosts_file(job_repo: (Job, Repository), path_ru
         path_run.mkdir(mode=0o750, parents=True, exist_ok=True)
 
     custom_file = path_run / f'ssh_known_hosts_{job_repo.ssh_hostkey_file.name}'
-    close_old_mysql_connections()
+    close_old_db_connections()
     hostkeys = SSHHostkeys.objects.filter(_file=job_repo.ssh_hostkey_file)
     with open(custom_file, 'w', encoding='utf-8') as f:
         for entry in hostkeys:

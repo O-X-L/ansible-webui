@@ -164,6 +164,13 @@
 
 <APIResponseHandler bind:this={apiResponseHandler} bind:successMsg={apiSuccessMsg} />
 
+<div class="flex justify-between">
+    <div></div>
+    <div class="mr-5 mt-10">
+        <Button id="ssh-hostkey-btn-scan" on:click={() => {scanModal = true}}>{t('btn.add')}</Button>
+    </div>
+</div>
+
 <div>
     <Table striped={true} bind:items={entryList} hoverable={true} shadow placeholder={t('common.search')}
         filter={(item, searchTerm) => (searchFilter(item, searchTerm))}>

@@ -8,6 +8,7 @@
 
     import { share } from '../Share.js';
     import { apiEdit } from '../../util/api.js';
+    import { baseUrl } from '../../util/base.js';
     import { tq } from '../../util/translate.js';
     import APIResponseHandler from '../snippets/ApiResponseHandler.svelte';
     import {
@@ -44,7 +45,7 @@
 
     function logoutUser() {
         apiEdit('post', '/o/', null, handleSubmitResponse);
-        location.replace('/a/login');
+        location.replace(baseUrl('/a/login'));
     }
 
     function changePassword() {

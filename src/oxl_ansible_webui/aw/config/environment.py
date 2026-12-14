@@ -10,6 +10,7 @@ AW_ENV_VARS = {
     'proxy': ['AW_PROXY'],
     'address': ['AW_LISTEN', 'AW_LISTEN_ADDRESS'],
     'timezone': ['AW_TIMEZONE'],
+    'url_base_prefix': ['AW_URL_BASE_PREFIX'],
     'secret': ['AW_SECRET'],
     'path_run': ['AW_PATH_RUN'],
     'path_play': ['AW_PATH_PLAY', 'ANSIBLE_PLAYBOOK_DIR'],

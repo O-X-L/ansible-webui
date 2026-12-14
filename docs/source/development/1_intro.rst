@@ -123,8 +123,8 @@ Know How
 
   .. code-block:: python3
 
-      from aw.utils.db_handler import close_old_mysql_connections
-      close_old_mysql_connections()
+      from aw.utils.db_handler import close_old_db_connections
+      close_old_db_connections()
 
 * Important fixes and features should be added to the CHANGELOG.md file
 

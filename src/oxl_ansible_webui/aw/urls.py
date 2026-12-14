@@ -4,13 +4,12 @@ from django.conf.urls import include
 from django.contrib import admin
 from django.contrib.auth.views import LoginView, PasswordChangeView
 
-from web_serve_static import urlpatterns_static
+from web_serve_static import urlpatterns_static, STATIC_SERVE_PATH
 from aw.api import urlpatterns_api
 from aw.views.main import urlpatterns_ui, catchall, logout, not_found, favicon
 from aw.config.environment import check_aw_env_var_true, auth_mode_saml
 from aw.utils.deployment import deployment_dev
 from aw.views.auth import saml_sp_initiated_login, saml_sp_initiated_login_init
-from aw.settings import STATIC_URL
 
 urlpatterns = []
 
@@ -45,6 +44,6 @@ urlpatterns += [
 urlpatterns += urlpatterns_ui
 urlpatterns += [
     # fallback
-    re_path(r'^' + STATIC_URL[1:], not_found),
+    re_path(r'^' + STATIC_SERVE_PATH, not_found),
     re_path(r'^', catchall),
 ]

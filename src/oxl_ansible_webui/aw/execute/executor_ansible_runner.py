@@ -10,7 +10,7 @@ from aw.config.main import config
 from aw.execute.util import update_status
 from aw.model.job_credential import BaseJobCredentials
 from aw.execute.play_util import log_save_ansible_command
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.utils.util import datetime_w_tz, timed_lru_cache, is_set
 from aw.utils.filesystem import write_file_0640, overwrite_and_delete_file
 from aw.model.job import Job, JobExecution, JobExecutionResult, JobExecutionResultHost
@@ -40,7 +40,7 @@ def _run_stats(pb_stats: dict, db_result: JobExecutionResult) -> bool:
             # todo: create errors
 
         result_host.result = db_result
-        close_old_mysql_connections()
+        close_old_db_connections()
         result_host.save()
 
     return any_task_failed
@@ -49,7 +49,7 @@ def _run_stats(pb_stats: dict, db_result: JobExecutionResult) -> bool:
 def _parse_run_result(execution: JobExecution, db_result: JobExecutionResult, runner: Runner):
     db_result.time_fin = datetime_w_tz()
     db_result.failed = runner.errored
-    close_old_mysql_connections()
+    close_old_db_connections()
     db_result.save()
 
     any_task_failed = False

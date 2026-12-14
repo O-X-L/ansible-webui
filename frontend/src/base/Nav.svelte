@@ -12,6 +12,7 @@
     import { setDarkLightMode } from './DarkLightMode.js';
     import UserSettings from './system/UserSettings.svelte';
     import { apiGet, getCSRFFormTokenHTML, cacheKey } from '../util/api.js';
+    import { baseUrl } from '../util/base.js';
     import { classNavFooter, classBtnBase, classBtnLink } from './Style.js';
     import { tq, flagIcon, getTranslationStore } from '../util/translate.js';
 
@@ -84,7 +85,7 @@
   
 <Navbar class="border-b rounded-b-lg {classNavFooter}" {navContainerClass}>
   {#key $share.backend.logo}
-    <NavBrand href="/" class="max-sm:hidden">
+    <NavBrand href={baseUrl('/ui')} class="max-sm:hidden">
       {#if !$share.backend}
         <Spinner size="sm" />
       {:else}
@@ -108,13 +109,13 @@
   -->
     {#if $share.backend.authenticated}
       <div class="flex md:order-1 mr-5">
-        <Button id="nav-btn-home" size="xs" class="ml-2 {classBtnLink}" href="/ui"
-          disabled={window.location.pathname == '/ui'}>
+        <Button id="nav-btn-home" size="xs" class="ml-2 {classBtnLink}" href={baseUrl('/ui')}
+          disabled={window.location.pathname == baseUrl('/ui')}>
           <HomeSolid/></Button>
         <Tooltip placement="bottom">{t('nav.home')}</Tooltip>
 
-        <Button id="nav-btn-system" size="xs" class="ml-2 {classBtnLink}" href="/ui/system"
-          disabled={window.location.pathname == '/ui/system'}>
+        <Button id="nav-btn-system" size="xs" class="ml-2 {classBtnLink}" href={baseUrl('/ui/system')}
+          disabled={window.location.pathname == baseUrl('/ui/system')}>
           <ServerSolid/></Button>
         <Tooltip placement="bottom">{t('nav.system')}</Tooltip>
       </div>
@@ -160,7 +161,7 @@
         on:click={() => {userSettingsOpen=true}}><UserSettingsSolid/></Button>
       <Tooltip placement="bottom">{t('nav.user_settings')}</Tooltip>
 
-      <form method="post" action="/o/">
+      <form method="post" action={baseUrl('/o/')}>
         <Button id="nav-btn-logout" size="xs" class="ml-1 sm:ml-2 h-full" type="submit"><LockSolid /></Button>
         <Tooltip placement="bottom">{t('nav.logout')}</Tooltip>
         {@html getCSRFFormTokenHTML()}

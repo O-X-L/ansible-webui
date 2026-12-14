@@ -341,6 +341,8 @@
     function extraVarsEncode() {
         if (extraVars && Object.keys(extraVars).length > 0) {
             form.extra_vars.value = JSON.stringify(extraVars);
+        } else {
+            form.extra_vars.value = '';
         }
     }
 

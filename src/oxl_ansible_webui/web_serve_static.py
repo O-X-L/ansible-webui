@@ -13,7 +13,9 @@ from django.views import static
 from django.urls import re_path
 from django.contrib.staticfiles import finders
 
-from aw.settings import STATIC_URL
+# the path static-files are served under; WITHOUT any base-prefix as the
+# reverse-proxy strips it (see: aw.settings.STATIC_URL for the prefixed URL)
+STATIC_SERVE_PATH = 'static/'
 
 
 def serve(request, path, **kwargs):
@@ -32,5 +34,5 @@ def serve(request, path, **kwargs):
 
 # pylint: disable=C0209
 urlpatterns_static = [re_path(
-    r"^%s(?P<path>.*)$" % regex_escape(STATIC_URL[1:]), serve,
+    r"^%s(?P<path>.*)$" % regex_escape(STATIC_SERVE_PATH), serve,
 )]

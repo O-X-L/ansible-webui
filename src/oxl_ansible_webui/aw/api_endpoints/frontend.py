@@ -24,11 +24,17 @@ from aw.utils.permission import get_viewable_credentials, get_viewable_jobs, get
 
 
 def _choices_alert_plugins() -> list[tuple]:
-    return [(p.id, p.name) for p in AlertPlugin.objects.all()]
+    return sorted(
+        [(p.id, p.name) for p in AlertPlugin.objects.all()],
+        key=lambda choice: str(choice[1]).lower(),
+    )
 
 
 def _choices_ssh_hostkey_files() -> list[tuple]:
-    return [(f.id, f.name) for f in SSHHostkeyFile.objects.all()]
+    return sorted(
+        [(f.id, f.name) for f in SSHHostkeyFile.objects.all()],
+        key=lambda choice: str(choice[1]).lower(),
+    )
 
 
 FK_CHOICES = {
@@ -92,7 +98,7 @@ def _obj_to_svelte_choices(c: list[(Job, JobPermission, JobSharedCredentials)]) 
     for v in c:
         cv.append({'value': v.id, 'name': v.name})
 
-    return cv
+    return sorted(cv, key=lambda choice: str(choice['name']).lower())
 
 
 def _build_model_defaults_choices(m, user: USERS) -> dict:

@@ -3,6 +3,7 @@ from typing import Callable
 from django.shortcuts import HttpResponse, redirect
 
 from aw.config.hardcoded import LOGIN_PATH
+from aw.config.main import config
 
 
 def deny_request(request) -> (bool, HttpResponse):
@@ -36,7 +37,7 @@ def ui_endpoint_wrapper(func) -> Callable:
             return deny
 
         if not request.user.is_authenticated:
-            return redirect(LOGIN_PATH)
+            return redirect(config.path(LOGIN_PATH))
 
         return func(request)
 
@@ -52,7 +53,7 @@ def ui_endpoint_wrapper_kwargs(func) -> Callable:
             return deny
 
         if not request.user.is_authenticated:
-            return redirect(LOGIN_PATH)
+            return redirect(config.path(LOGIN_PATH))
 
         return func(request, **kwargs)
 

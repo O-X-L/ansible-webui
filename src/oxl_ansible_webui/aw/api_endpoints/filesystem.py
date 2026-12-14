@@ -10,7 +10,7 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from aw.model.repository import Repository
 from aw.utils.repository import get_path_play
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.api_endpoints.base import API_PERMISSION, BaseResponse, GenericErrorResponse
 
 
@@ -64,7 +64,7 @@ class APIFsBrowse(APIView):
         repo = None
         if repo_id is not None:
             try:
-                close_old_mysql_connections()
+                close_old_db_connections()
                 repo = Repository.objects.get(id=repo_id)
                 if repo is None:
                     raise ObjectDoesNotExist()

@@ -2,6 +2,7 @@ from pathlib import Path
 
 from django import template
 
+from aw.config.main import config
 from aw.utils.version import get_version as get_aw_version
 
 register = template.Library()
@@ -15,6 +16,11 @@ def set_var(val):
 @register.simple_tag
 def get_version():
     return get_aw_version()
+
+
+@register.simple_tag
+def get_path_prefix():
+    return config.url_base_prefix
 
 
 @register.filter

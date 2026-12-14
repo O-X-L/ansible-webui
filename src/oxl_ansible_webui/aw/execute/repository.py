@@ -3,6 +3,7 @@ from pathlib import Path
 from threading import Thread
 from re import sub as regex_replace
 
+from django.db import connection
 from django.utils import timezone
 
 from aw.utils.debug import log
@@ -13,7 +14,7 @@ from aw.model.base import JOB_EXEC_STATUS_FAILED
 from aw.utils.handlers import AnsibleRepositoryError
 from aw.utils.filesystem import write_file_0640, rm_dir
 from aw.utils.util import is_null, is_set, datetime_w_tz
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.execute.ssh_hostkey import get_ssh_known_hosts_file
 from aw.utils.repository import get_path_repo, get_path_play
 from aw.model.repository import Repository, REPOSITORY_TYPE_STATIC
@@ -108,7 +109,7 @@ class ExecuteRepository:
         else:
             self._logs_init()
 
-        close_old_mysql_connections()
+        close_old_db_connections()
         self.repository.save()
 
         try:
@@ -284,6 +285,9 @@ def create_update_git_repo(repo: Repository) -> bool:
         except Exception as e:
             error_lines = ' | '.join(str(e).split('\n'))
             log(msg=f"Got error creating/updating repository: {error_lines}", level=2)
+
+        finally:
+            connection.close()
 
     Thread(
         target=_create_update,

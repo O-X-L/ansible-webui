@@ -1,3 +1,5 @@
+import { baseUrl } from './base.js';
+
 // source: https://github.com/bryc/code/blob/master/jshash/experimental/cyrb53.js
 export function hashString(str: string, seed: number = 0) : number {
   let h1 = 0xdeadbeef ^ seed,
@@ -46,8 +48,20 @@ export function escapeQuotes(data: string) : string {
   return data;
 }
 
+const REDIRECT_HASH_KEY = 'aw_redirect_hash';
+
+export function getStoredRedirectHash() : string {
+  try {
+    const h = sessionStorage.getItem(REDIRECT_HASH_KEY);
+    sessionStorage.removeItem(REDIRECT_HASH_KEY);
+    return h || '';
+  } catch {
+    return '';
+  }
+}
+
 export function redirectTo(url: string) {
-  window.location.replace(url);
+  window.location.replace(baseUrl(url));
   location.reload();
 }
 

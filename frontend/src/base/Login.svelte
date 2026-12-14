@@ -6,11 +6,12 @@
     import { share } from './Share.js';
     import { tq } from '../util/translate.js';
     import { getCSRFFormTokenHTML } from '../util/api.js';
+    import { baseUrl } from '../util/base.js';
     import { classBtnLink, classFooterSpacing } from './Style.js';
 
-    const LOGIN_URL_DEFAULT = '/a/login/';
-    const LOGIN_URL_FALLBACK = '/a/login/fallback/';
-    const LOGIN_URL_SAML = '/a/saml/init/';
+    const LOGIN_URL_DEFAULT = baseUrl('/a/login/');
+    const LOGIN_URL_FALLBACK = baseUrl('/a/login/fallback/');
+    const LOGIN_URL_SAML = baseUrl('/a/saml/init/');
 
     let loaded = $state(false);
     let loginTarget = $derived(getLoginURL());
@@ -92,7 +93,20 @@
       }
     }
 
+    function storeRedirectHash() {
+        // capture a requested target-hash (e.g. /a/login/#logs&job=1) for the post-login redirect
+        // NOTE: inlined to avoid importing util/main.js (would break the login-entry chunk)
+        try {
+            const h = window.location.hash;
+            if (h && String(h).trim() != '') {
+                sessionStorage.setItem('aw_redirect_hash', h);
+            }
+        } catch {
+        }
+    }
+
     onMount(() => {
+        storeRedirectHash();
         restoreUsername();
         showBackendFormErrors();
     });

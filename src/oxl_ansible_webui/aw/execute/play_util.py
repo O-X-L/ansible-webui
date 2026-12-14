@@ -14,7 +14,7 @@ from aw.utils.filesystem import rm_dir
 from aw.utils.util import is_set, datetime_w_tz
 from aw.model.base import JOB_EXEC_STATUS_FAILED
 from aw.execute.repository import ExecuteRepository
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.model.job import Job, JobExecution, JobExecutionResult, JobError
 from aw.execute.util import update_status, decode_job_env_vars, create_dirs, config_error
 
@@ -148,7 +148,7 @@ def log_save_ansible_command(job: Job, execution: JobExecution, command: str):
     else:
         execution.command = command[cmd_start_idx:]
 
-    close_old_mysql_connections()
+    close_old_db_connections()
     execution.save()
 
 
@@ -185,14 +185,14 @@ def failure(
         short=error_s,
         med=error_m,
     )
-    close_old_mysql_connections()
+    close_old_db_connections()
     job_error.save()
     result.time_fin = datetime_w_tz()
     result.failed = True
     result.error = job_error
-    close_old_mysql_connections()
+    close_old_db_connections()
     result.save()
-    close_old_mysql_connections()
+    close_old_db_connections()
     execution.save()
 
     executor_cleanup(execution=execution, path_run=path_run, exec_repo=exec_repo)

@@ -1,4 +1,5 @@
 import { type shareObject } from '../base/Share.js';
+import { baseUrl } from './base.js';
 
 
 function getCookie(name: string) : string|null {
@@ -22,7 +23,7 @@ const API_HEADERS = {'X-CSRFToken': CSRF_TOKEN, 'Content-Type': 'application/jso
 const API_RES_HEADER_HASH = 'X-Hash';
 
 export async function apiGet(location: string, callback: CallableFunction) {
-    const res = await fetch(`/api/${location}`, {method: 'GET', headers: API_HEADERS});
+    const res = await fetch(baseUrl(`/api/${location}`), {method: 'GET', headers: API_HEADERS});
     if (res.status == 304) {
         callback(null, res.headers.get(API_RES_HEADER_HASH));
         return;
@@ -39,16 +40,19 @@ export async function apiGet(location: string, callback: CallableFunction) {
 export async function apiGetMulti(locations: string[], callback: CallableFunction) {
     let fetches = [];
     for (let l of locations) {
-        fetches.push(fetch(`/api/${l}`, {method: 'GET', headers: API_HEADERS}));
+        fetches.push(fetch(baseUrl(`/api/${l}`), {method: 'GET', headers: API_HEADERS}));
     }
     const res = await Promise.all(fetches);
     callback(await Promise.all(res.map(r => r.json())));
 }
 
 export async function apiEdit(method: string, location: string, payload: any, callback: CallableFunction) {
-    let url = location;
-    if (!url.includes('/api')) {
-        url = `/api/${location}`
+    let url: string;
+    if (location.startsWith('/')) {
+        // absolute path (e.g. /o/ for logout)
+        url = baseUrl(location);
+    } else {
+        url = baseUrl(`/api/${location}`)
     }
 
     const res = await fetch(url, {

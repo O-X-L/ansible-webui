@@ -55,6 +55,7 @@ CONFIG_DEFAULTS = {
     'db_socket': '',
     'db_port': 5432 if environ.get('AW_DB_TYPE', None) == 'psql' else 3306,
     'timezone': tzname[0],
+    'url_base_prefix': '',
     'secret': ''.join(random_choice(ascii_letters + digits + punctuation) for _ in range(50)),
     'session_timeout': 12 * 60 * 60,  # 12h
     'session_expire_at_browser_close': True,
@@ -68,7 +69,7 @@ CONFIG_DEFAULTS = {
     'auth_mode': 'local',
     'saml_config': None,
     'jwt_algo': 'HS256',
-    'jwt_secret': ''.join(random_choice(ascii_letters + digits + punctuation) for _ in range(30)),
+    'jwt_secret': ''.join(random_choice(ascii_letters + digits + punctuation) for _ in range(32)),
     'web_workers': (cpu_count() * 2) + 1,
     'db_options': None,
 }

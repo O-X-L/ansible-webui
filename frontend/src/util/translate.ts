@@ -1,3 +1,5 @@
+import { baseUrl } from './base.js';
+
 const DEFAULT_LANG = 'en'
 export const TT = '%t%'
 
@@ -62,7 +64,7 @@ export function tq(share: any, code: string) : string {
 }
 
 export function flagIcon(code: string) : string {
-  return `<img src="/static/img/flag_${code}.svg" class="w-6 mx-2" />`
+  return `<img src="${baseUrl(`/static/img/flag_${code}.svg`)}" class="w-6 mx-2" />`
 }
 
 export function tqSub(share: any, s: string) : string {

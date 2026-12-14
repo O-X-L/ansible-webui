@@ -62,6 +62,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'aw.apps.UrlBasePrefixMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -201,14 +202,14 @@ if LISTEN_ADDRESS != '127.0.0.1':
 
 def get_main_web_address() -> str:
     if 'AW_HOSTNAMES' not in environ:
-        return f'http://localhost:{PORT_WEB}'
+        return f'http://localhost:{PORT_WEB}{config.url_base_prefix}'
 
     _hostname = environ['AW_HOSTNAMES'].split(',', 1)[0]
     if behind_proxy() or inside_docker():
         # we will not know what port the proxy is serving this service - assume its 443
-        return f'https://{_hostname}'
+        return f'https://{_hostname}{config.url_base_prefix}'
 
-    return f'https://{_hostname}:{PORT_WEB}'
+    return f'https://{_hostname}:{PORT_WEB}{config.url_base_prefix}'
 
 
 if behind_proxy():
@@ -277,7 +278,7 @@ USE_TZ = True
 TIME_ZONE = config.timezone_str
 
 # Static files (CSS, JavaScript, Images)
-STATIC_URL = '/static/'
+STATIC_URL = config.path('/static/')
 STATICFILES_DIRS = [BASE_DIR / 'aw' / 'static']
 if deployment_prod():
     STATICFILES_DIRS.append(BASE_DIR / 'aw' / 'static_prod')
@@ -285,8 +286,12 @@ if deployment_prod():
 else:
     STATICFILES_DIRS.append(BASE_DIR / 'aw' / 'static_dev')
 
-LOGIN_REDIRECT_URL = '/ui'
-LOGOUT_REDIRECT_URL = LOGIN_PATH
+# prefix the app can be served under (e.g. behind a reverse-proxy sub-location)
+FORCE_SCRIPT_NAME = config.url_base_prefix or None
+
+LOGIN_URL = config.path(LOGIN_PATH)
+LOGIN_REDIRECT_URL = config.path('/ui')
+LOGOUT_REDIRECT_URL = config.path(LOGIN_PATH)
 handler403 = 'aw.utils.handlers.handler403'
 handler500 = 'aw.utils.handlers.handler500'
 

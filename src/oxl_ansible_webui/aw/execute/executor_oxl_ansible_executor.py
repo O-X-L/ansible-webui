@@ -12,7 +12,7 @@ from aw.utils.handlers import AnsibleConfigError
 from aw.config.environment import AW_ENV_VARS_SECRET
 from aw.model.job_credential import BaseJobCredentials
 from aw.execute.play_util import log_save_ansible_command
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.model.system import ANSIBLE_EXECUTOR_ENGINE_CONTAINERS
 from aw.model.job import Job, JobExecution, JobExecutionResult, JobExecutionResultHost
 from aw.model.base import JOB_EXEC_STATUS_FAILED, JOB_EXEC_STATUS_SUCCESS, JOB_EXEC_STATUS_STOPPED
@@ -41,7 +41,7 @@ def _run_stats(pb_stats: AnsiblePlaybookStatsByHost, db_result: JobExecutionResu
             # todo: create errors
 
         result_host.result = db_result
-        close_old_mysql_connections()
+        close_old_db_connections()
         result_host.save()
 
     return any_task_failed
@@ -49,7 +49,7 @@ def _run_stats(pb_stats: AnsiblePlaybookStatsByHost, db_result: JobExecutionResu
 
 def _parse_run_result(execution: JobExecution, db_result: JobExecutionResult, executor_result: ExecutionStatus):
     db_result.time_fin = datetime_w_tz()
-    close_old_mysql_connections()
+    close_old_db_connections()
     db_result.save()
 
     any_task_failed = False

@@ -10,7 +10,7 @@ from aw.model.job import JobExecution, Job
 from aw.model.repository import Repository
 from aw.config.hardcoded import FILE_TIME_FORMAT
 from aw.utils.handlers import AnsibleConfigError
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 def config_error(msg: str):
@@ -39,7 +39,7 @@ def update_status(obj: (JobExecution, Repository), status: (str, int)):
         status = obj.status_id_from_name(status)
 
     obj.status = status
-    close_old_mysql_connections()
+    close_old_db_connections()
     try:
         obj.save()
 

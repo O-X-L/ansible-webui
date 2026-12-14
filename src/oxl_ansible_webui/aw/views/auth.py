@@ -11,6 +11,7 @@ except (ImportError, ModuleNotFoundError):
     pass
 
 from aw.utils.http import ui_endpoint_wrapper_auth
+from aw.config.main import config
 from aw.settings import SAML2_AUTH, LOGIN_PATH, LOGIN_REDIRECT_URL
 from aw.utils.debug import log, log_error
 from aw.utils.util import get_client_ip
@@ -41,7 +42,7 @@ def saml_sp_initiated_login_init(request) -> HttpResponse:
         return redirect(LOGIN_REDIRECT_URL)
 
     if request.method != 'POST' or 'username' not in request.POST:
-        return redirect(f"{LOGIN_PATH}?error=Required 'username' was not provided!")
+        return redirect(f"{config.path(LOGIN_PATH)}?error=Required 'username' was not provided!")
 
     token = create_jwt_token(request.POST['username'])
     assertion_url = SAML2_AUTH['ASSERTION_URL']

@@ -163,15 +163,23 @@
         return JOB_EXEC_STATI_ACTIVE.includes(exec.status);
     }
 
+    function expandJobExecutionListAction(jobId: number, openActive: boolean = true) {
+        entryJobActions[jobId] = true;
+        // wait for load
+        setTimeout(() => {scrollToTable(jobId)}, WAIT_MOUNT_SCROLL);
+        if (openActive) {
+            setTimeout(() => {openLatestActiveExecution()}, WAIT_MOUNT_MODAL);
+        }
+    }
+
     function expandJobExecutionList(jobId: any, openActive: boolean = true) {
+        if (String(jobId) == String(ALL_JOBS_ID)) {
+            expandJobExecutionListAction(ALL_JOBS_ID, openActive);
+            return;
+        }
         for (let job of jobList) {
             if (String(job.id) == String(jobId)) {
-                entryJobActions[job.id] = true;
-                // wait for load
-                setTimeout(() => {scrollToTable(job.id)}, WAIT_MOUNT_SCROLL);
-                if (openActive) {
-                    setTimeout(() => {openLatestActiveExecution()}, WAIT_MOUNT_MODAL);
-                }
+                expandJobExecutionListAction(job.id, openActive);
                 break;
             }
         }
@@ -186,14 +194,21 @@
         }
     }
 
-    function openJobExecutionLogView(execId: any) {
+    function openJobExecutionLogView(execId: any, retries: number = 0) {
         for (let exec of executionList) {
             if (String(exec.id) == String(execId)) {
                 openExecutionLogs(exec.id);
-                break;
+                loaded = true;
+                return;
             }
         }
-        loaded = true;
+        if (executionList.length > 0 || retries >= 3) {
+            // execution-list is loaded (or gave up) but the exec-id was not found
+            loaded = true;
+            return;
+        }
+        // execution-list is not loaded yet; retry until it is
+        setTimeout(() => { openJobExecutionLogView(execId, retries + 1); }, WAIT_MOUNT_MODAL);
     }
 
     function openLogsByURL() {

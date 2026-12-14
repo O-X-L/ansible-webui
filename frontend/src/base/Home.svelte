@@ -8,7 +8,7 @@
 
     import { share } from './Share.js';
     import { tq } from '../util/translate.js';
-    import { getURLHashPage } from '../util/main.js';
+    import { getURLHashPage, getStoredRedirectHash } from '../util/main.js';
     import { classTabButton, classTabTitle, classTab, classTabDiv, classTabButtonDiv } from './Style.js';
 
     import Jobs from './home/Jobs.svelte';
@@ -62,6 +62,12 @@
     }
 
     onMount(() => {
+      // restore a route requested before a login-redirect
+      const storedHash = getStoredRedirectHash();
+      if (storedHash) {
+        window.location.hash = storedHash;
+      }
+
       // restore open tab from URL
       let f = getURLHashPage();
 

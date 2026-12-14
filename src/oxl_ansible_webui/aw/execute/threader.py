@@ -5,6 +5,9 @@ from threading import Thread, Event
 from time import sleep
 import traceback
 
+from django.db import connection
+from django.db.utils import OperationalError
+
 from aw.utils.debug import log
 from aw.config.hardcoded import THREAD_JOIN_TIMEOUT
 from aw.model.job import Job, JobExecution
@@ -13,13 +16,14 @@ from aw.utils.handlers import AnsibleConfigError, AnsibleRepositoryError
 from aw.utils.util import get_next_cron_execution_sec, get_next_cron_execution_str, is_set
 from aw.execute.util import update_status
 from aw.model.base import JOB_EXEC_STATUS_FAILED, JOB_EXEC_STATUS_RETRY
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 
 
 # pylint: disable=R0912
 class Workload(Thread):
     FAIL_SLEEP = 5
     MAX_CONFIG_INVALID = 3
+    MAX_EXEC_ERRORS = 3
 
     def __init__(
             self, job: Job, manager, name: str, execution: (JobExecution, None),
@@ -37,6 +41,7 @@ class Workload(Thread):
         self.log_name = f"'{self.job.name}' (Job-ID {self.job.id})"
         self.next_execution_time = None
         self.config_invalid = 0
+        self.exec_errors = 0
 
     def stop(self) -> bool:
         log(f"Thread stopping {self.log_name_debug}", level=6)
@@ -62,34 +67,35 @@ class Workload(Thread):
     def run_playbook(self):
         ansible_playbook(job=self.job, execution=self.execution)
 
+    # pylint: disable=R0915
     def run(self, error: bool = False) -> None:
-        if error and is_set(self.execution):
-            update_status(self.execution, status=JOB_EXEC_STATUS_RETRY)
-            if self.execution.credentials_tmp is not None:
-                self.execution.credentials_tmp.cleanup_secret(remove_file=True)
-
-        if self.once and self.started:
-            self.stop()
-            return
-
-        if self.stopped:
-            return
-
-        if self.config_invalid >= self.MAX_CONFIG_INVALID:
-            self.next_execution_time = None
-            self.job.enabled = False
-            close_old_mysql_connections()
-            self.job.save()
-            log(msg=f"Disabling job {self.log_name} because of invalid config! Please fix it", level=2)
-            # exit loop because it will always fail; fixing the config will replace this threat instance
-            return
-
-        if error:
-            sleep(self.FAIL_SLEEP)
-
-        self.started = True
-        log(f"Entering runtime of thread {self.log_name_debug}", level=7)
         try:
+            if error and is_set(self.execution):
+                update_status(self.execution, status=JOB_EXEC_STATUS_RETRY)
+                if self.execution.credentials_tmp is not None:
+                    self.execution.credentials_tmp.cleanup_secret(remove_file=True)
+
+            if self.once and self.started:
+                self.stop()
+                return
+
+            if self.stopped:
+                return
+
+            if self.config_invalid >= self.MAX_CONFIG_INVALID:
+                self.next_execution_time = None
+                self.job.enabled = False
+                close_old_db_connections()
+                self.job.save()
+                log(msg=f"Disabling job {self.log_name} because of invalid config! Please fix it", level=2)
+                # exit loop because it will always fail; fixing the config will replace this threat instance
+                return
+
+            if error:
+                sleep(self.FAIL_SLEEP)
+
+            self.started = True
+            log(f"Entering runtime of thread {self.log_name_debug}", level=7)
             if self.once:
                 self.run_playbook()
                 self.stop()
@@ -119,6 +125,7 @@ class Workload(Thread):
 
                     log(f"Starting job {self.log_name_debug}", level=5)
                     self.run_playbook()
+                    self.exec_errors = 0
 
                     break
 
@@ -134,6 +141,14 @@ class Workload(Thread):
             )
             self.run(error=True)
 
+        except OperationalError as err:
+            close_old_db_connections()
+            log(
+                msg=f"Got DB connection error while executing job {self.log_name}: \"{err}\"",
+                level=2,
+            )
+            self._retry_or_stop()
+
         # pylint: disable=W0718
         except Exception as err:
             tb = traceback.format_exc(limit=256)
@@ -141,7 +156,26 @@ class Workload(Thread):
                 msg=f"Got unexpected error while executing job {self.log_name}: \"{err}\"\n{tb}",
                 level=2,
             )
+            self._retry_or_stop()
+
+        finally:
+            connection.close()
+
+    def _retry_or_stop(self) -> None:
+        if self.once:
+            self.stop()
+            return
+
+        self.exec_errors += 1
+        if self.exec_errors < self.MAX_EXEC_ERRORS:
             self.run(error=True)
+            return
+
+        log(
+            msg=f"Giving up on job {self.log_name} after {self.MAX_EXEC_ERRORS} consecutive errors",
+            level=2,
+        )
+        self.stop()
 
 
 class ThreadManager:

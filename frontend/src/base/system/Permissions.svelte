@@ -199,6 +199,13 @@
 <APIResponseHandler bind:this={apiResponseHandler} bind:errorMsg={apiErrorMsg}
     bind:successMsg={apiSuccessMsg} bind:showSuccess={apiSuccess} />
 
+<div class="flex justify-between">
+    <div></div>
+    <div class="mr-5 mt-10">
+        <Button on:click={() => {addModalId = Date.now(); addModal = true}} id="perms-btn-add">{t('btn.add')}</Button>
+    </div>
+</div>
+
 <div>
     <Table striped={true} bind:items={entryList} hoverable={true} shadow placeholder={t('common.search')}
         filter={(item, searchTerm) => (searchFilter(item, searchTerm))}>

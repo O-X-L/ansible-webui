@@ -8,6 +8,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/api/**'
       - 'requirements.txt'
       - 'requirements_test_backend.txt'
@@ -17,6 +18,7 @@ on:
     branches: [latest]
     paths:
       - '**.py'
+      - '!**/*_pytest.py'
       - 'test/integration/api/**'
       - 'requirements.txt'
       - 'requirements_test_backend.txt'
@@ -132,6 +134,29 @@ jobs:
             fi
 
             bash scripts/test_api.sh
+            if [[ "$?" == "0" ]]
+            then
+              exit 0
+            fi
+          done
+          exit 1
+        env:
+          PYTHONUNBUFFERED: 1
+
+      - name: Running URL-Base-Prefix (sub-location) Integration Tests
+        run: |
+          rm -rf src/oxl_ansible_webui/aw/migrations/*
+          cp /tmp/migrations/* src/oxl_ansible_webui/aw/migrations/
+
+          set +e
+          for i in {1..3}
+          do
+            if (( i > 1 ))
+            then
+              echo "### RETRY $(( i - 1 )) ###"
+            fi
+
+            bash scripts/test_sub_location.sh
             if [[ "$?" == "0" ]]
             then
               exit 0

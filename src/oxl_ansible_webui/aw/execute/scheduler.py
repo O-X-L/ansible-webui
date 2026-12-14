@@ -12,7 +12,7 @@ from aw.utils.util import is_null
 from aw.config.hardcoded import INTERVAL_CHECK, INTERVAL_RELOAD
 from aw.model.job import Job, JobExecution, validate_cronjob
 from aw.execute.queue import queue_get
-from aw.utils.db_handler import close_old_mysql_connections
+from aw.utils.db_handler import close_old_db_connections
 from aw.utils.deployment import deployment_dev
 
 
@@ -72,14 +72,14 @@ class Scheduler:
                         self.reload()
                         time_last_reload = time()
 
-                    sleep(self.WAIT_TIME)
-
                 except OperationalError as err:
                     log(msg=f'DB connection timeout: {err}', level=2)
-                    close_old_mysql_connections()  # "2006, 'Server has gone away'" when using mariadb/mysql
+                    close_old_db_connections()  # "2006, 'Server has gone away'" when using mariadb/mysql
 
                 except ThreadError as err:
                     log(msg=f'Got thread error: {err}', level=2)
+
+                sleep(self.WAIT_TIME)
 
         except Exception as err:
             log(msg=f'Got unexpected error: {err}', level=1)
@@ -147,7 +147,7 @@ class Scheduler:
         result = {'added': [], 'removed': [], 'changed': []}
         running = self.thread_manager.list()
         running_ids = [job.id for job in running]
-        close_old_mysql_connections()
+        close_old_db_connections()
         configured = Job.objects.all()
         configured_ids = [job.id for job in configured]
 

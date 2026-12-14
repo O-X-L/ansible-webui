@@ -14,6 +14,17 @@ Features:
 
 * Make gunicorn web-worker count configurable [#130](https://github.com/O-X-L/ansible-webui/issues/130)
 * Make django db-options configurable [#131](https://github.com/O-X-L/ansible-webui/issues/131)
+* Alphabetically sort dropdown-options [#115](https://github.com/O-X-L/ansible-webui/issues/115)
+* Redirect to the initially requested page after login [#129](https://github.com/O-X-L/ansible-webui/issues/129)
+* Enable running the app in a webserver sub-location [#38](https://github.com/O-X-L/ansible-webui/issues/38)
+
+Fixes:
+
+* Prevent dropdown-options from being cut-off in forms [#100](https://github.com/O-X-L/ansible-webui/issues/100)
+* Fix wrong finish-time shown in emails (timezone) [#111](https://github.com/O-X-L/ansible-webui/issues/111)
+* Allow removal of the last extra-var in the job-edit view [#117](https://github.com/O-X-L/ansible-webui/issues/117)
+* Fix database-connection leak for long-running jobs [#132](https://github.com/O-X-L/ansible-webui/issues/132)
+* Fix logs-view not opening automatically for "All Jobs" section [#129](https://github.com/O-X-L/ansible-webui/issues/129)
 
 Chore:
 
