@@ -6,7 +6,7 @@ from time import time
 from functools import lru_cache, wraps
 from math import ceil
 from sys import maxunicode
-from random import choice as random_choice
+from secrets import choice as random_choice
 from string import digits, ascii_letters, punctuation
 from importlib.metadata import distribution as get_distribution
 
@@ -75,8 +75,13 @@ def get_next_cron_execution_str(schedule: str, wait_sec: (int, float) = None) ->
     return next_exec_dt.strftime(SHORT_TIME_FORMAT)
 
 
-def get_random_str(l: int = 50) -> str:
-    return ''.join(random_choice(ascii_letters + digits + punctuation) for _ in range(l))
+def get_random_str(length: int, add_punctuation: bool = False) -> str:
+    # NOTE: not using punctuation by default because this is used for file-names
+    characters = ascii_letters + digits
+    if add_punctuation:
+        characters += punctuation
+
+    return ''.join(random_choice(characters) for _ in range(length))
 
 
 def get_ansible_versions() -> str:

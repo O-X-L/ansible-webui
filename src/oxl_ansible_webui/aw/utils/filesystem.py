@@ -50,7 +50,7 @@ def overwrite_and_delete_file(file: (str, Path)):
     for _ in range(3):
         write_file_0600(
             file=file,
-            content=get_random_str(),
+            content=get_random_str(length=50),
         )
 
     remove_file(file)

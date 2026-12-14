@@ -190,7 +190,7 @@ class JobUserTMPCredentials(BaseJobCredentials):
         return sf.is_file() and not empty
 
     def _generate_secret(self):
-        write_file_0600(file=self._get_secret_file(), content=get_random_str())
+        write_file_0600(file=self._get_secret_file(), content=get_random_str(length=50, add_punctuation=True))
 
     def cleanup_secret(self, remove_file: bool):
         sf = self._get_secret_file()

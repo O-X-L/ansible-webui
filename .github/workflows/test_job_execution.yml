@@ -37,12 +37,13 @@ jobs:
             python_version: '3.12'
             ansible_engine: 'local'
 
-          # failing with >3.13 - see issue: #52
-          # - ansible_executor: 'ansible-runner'
-          #   python_version: '3.13'
-          #
-          # - ansible_executor: 'ansible-runner'
-          #   python_version: '3.14'
+          - ansible_executor: 'ansible-runner'
+            python_version: '3.13'
+            ansible_engine: 'local'
+
+          - ansible_executor: 'ansible-runner'
+            python_version: '3.14'
+            ansible_engine: 'local'
 
           # oxl-ansible-executor
           - ansible_executor: 'oxl-ansible-executor'

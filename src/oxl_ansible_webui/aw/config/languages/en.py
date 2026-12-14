@@ -291,6 +291,7 @@ EN = {
     'logs.time_fin_short': 'End',
     'logs.command': 'Command',
     'logs.executed_by': 'Executed by',
+    'logs.executor': 'Executor module',
     'logs.exec_log_file': 'Execution log file',
     'logs.exec_error_log_file': 'Execution error-log file',
     'logs.repo_log_file': 'Repository log file',

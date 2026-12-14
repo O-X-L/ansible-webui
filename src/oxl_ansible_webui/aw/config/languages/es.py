@@ -289,6 +289,7 @@ ES = {
     'logs.time_fin_short': 'Fin',
     'logs.command': 'Comando',
     'logs.executed_by': 'Ejecutado por',
+    'logs.executor': 'Módulo de ejecución',
     'logs.exec_log_file': 'Archivo de registro de ejecución',
     'logs.exec_error_log_file': 'Archivo de registro de errores de ejecución',
     'logs.repo_log_file': 'Archivo de registro del repositorio',

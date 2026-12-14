@@ -24,8 +24,8 @@ MAIL_TRANSPORT_TYPE_CHOICES = [
 ANSIBLE_EXECUTOR_OFFICIAL = 0  # github.com/ansible/ansible-runner
 ANSIBLE_EXECUTOR_OXL = 1  # github.com/O-X-L/ansible-executor
 ANSIBLE_EXECUTOR_CHOICES = [
-    (ANSIBLE_EXECUTOR_OFFICIAL, 'ansible-runner (official)'),
-    (ANSIBLE_EXECUTOR_OXL, 'oxl-ansible-executor (community)'),
+    (ANSIBLE_EXECUTOR_OFFICIAL, 'ansible-runner'),
+    (ANSIBLE_EXECUTOR_OXL, 'oxl-ansible-executor'),
 ]
 ANSIBLE_EXECUTOR_ENGINE_LOCAL = 0
 ANSIBLE_EXECUTOR_ENGINE_DOCKER = 1

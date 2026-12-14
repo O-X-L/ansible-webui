@@ -16,6 +16,7 @@ crontab
 ansible-core
 ansible-runner==2.4.*
 oxl-ansible-executor==0.8
+oxl-ansible-executor-plugins
 
 # config
 PyYAML
