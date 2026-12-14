@@ -14,7 +14,7 @@
         "@tsconfig/svelte": "^5.0.2",
         "autoprefixer": "^10.4.20",
         "flowbite": "^3.1.2",
-        "flowbite-svelte": "^0.47.4",
+        "flowbite-svelte": "^0.48.6",
         "flowbite-svelte-icons": "^2.0.2",
         "postcss": "^8.5.3",
         "postcss-import": "^16.1.0",
