@@ -1,6 +1,6 @@
 ARG AW_VERSION
 
-FROM python:3.13-slim AS builder_mysql
+FROM python:3.13-slim-trixie AS builder_mysql
 
 RUN apt-get update && \
     apt-get -y --no-install-recommends install git python3-dev default-libmysqlclient-dev build-essential pkg-config && \

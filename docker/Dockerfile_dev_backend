@@ -1,4 +1,4 @@
-FROM python:3.13-slim AS aw
+FROM python:3.13-slim-trixie AS aw
 ARG UID
 ARG AW_VERSION=0.0
 ARG AW_USER=aw

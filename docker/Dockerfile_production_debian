@@ -2,7 +2,7 @@ ARG AW_VERSION
 
 FROM oxlorg/ansible-webui-builder-fe:${AW_VERSION} AS builder
 
-FROM python:3.13-slim AS aw
+FROM python:3.13-slim-trixie AS aw
 ARG AW_VERSION
 ARG PY_VERSION=3.13
 
