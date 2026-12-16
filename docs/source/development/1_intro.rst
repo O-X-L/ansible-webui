@@ -16,6 +16,17 @@ Read into the :ref:`Troubleshooting Guide <administration_troubleshooting>` to g
 
 ----
 
+LLM-supported Development
+#########################
+
+If LLM-generated/-supported changes are contributed - please add it as "notice" to the PR for transparency!
+
+You can use :code:`scripts/dev-llm-container.sh` & corresponding :code:`docker/DockerfileDevLLM` which has all the required dependencies installed. It uses OpenCode which works with all the common API-providers and some local models. But you can of course also use other harnesses.
+
+Please make sure the LLM-agent reads the :code:`Agent.md` so it has the required context.
+
+----
+
 Development-Environment
 #######################
 

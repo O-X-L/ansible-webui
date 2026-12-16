@@ -1,4 +1,10 @@
-# Agent.md — Project Guide
+# Development LLM-Agent Infos
+
+## Summary
+
+This repository contains a lightweight web-application that enables users to run Ansible Playbooks.
+
+If LLM-generated/-supported changes are contributed - please add it as "notice" to the PR for transparency!
 
 ## Overview
 
@@ -6,10 +12,28 @@
 It lets users manage repositories (static dir / git), jobs, schedules, credentials,
 alerts and logs, and execute Ansible via [oxl-ansible-executor](https://github.com/O-X-L/ansible-executor) or [ansible-runner](https://github.com/ansible/ansible-runner).
 
-- Backend: **Django 5.2** (`src/oxl_ansible_webui/aw/`)
-- Frontend: **Svelte + TailwindCSS** (`frontend/`), built with Vite
-- Python: `>=3.11,<3.13`
-- License: GPLv3
+**Application components**:
+
+* Scheduler: Triggers the "Executor" to run Ansible Playbooks
+
+  Language: Python3
+
+* Web Backend / API: Endpoint for the Web-Frontend to interact with the Application.
+
+  Language: Python3
+
+  Frameworks: Django, djangorestframework
+
+  Handles authentication.
+
+  Apply changes the user performs in the Web-Frontend.
+
+* Web Frontend: Pretty & Intuitive WebUI for the User to interact with the Application.
+
+  Language: JavaScript/TypeScript
+
+  Frameworks: SvelteJS, TailwindCSS, Flowbite-Svelte
+
 
 ## Repository layout
 
@@ -31,6 +55,20 @@ All commands below are driven by the **Makefile** (which wraps `scripts/*.sh`).
 Run them from the repo root.
 
 The LLM-container also has `podman` installed for testing purposes.
+
+### Guildelines
+
+* Make sure to follow the existing code-style
+* Always run unit-tests & linters after making changes (like seen in the github-workflows)
+* Make sure to follow the development-guide: `docs/source/development/*`
+* Where practical at all we should add more unit-tests and functional-/integration-test-cases
+* Do keep inline-comments minimal (if required at all)
+* After making changes to modules or their functional-tests - the tests should be run.
+
+  If you do not have access to the required tools to run them - please inform the user that he/she should run these tests.
+
+* Please: when creating PR's make sure to keep them as small as possible (while still grouping the required changes together) - as this makes reviewing much easier & faster!
+
 
 ### Setup
 
