@@ -1,4 +1,5 @@
-FROM docker.io/library/python:3.13-slim-trixie
+FROM docker.io/library/debian:trixie-slim
+# NOTE: not using "python:3.13-slim-trixie" image as "nodejs" will install python3 from package-manage either way..
 
 # BUILD:
 #   docker build -t localhost/aw-dev-llm -f ./docker/DockerfileOpenCode --network=host  --build-arg UID=$(id -u) --no-cache .
@@ -14,23 +15,17 @@ COPY ./requirements_build.txt /var/cache/requirements_build.txt
 COPY ./requirements_lint.txt /var/cache/requirements_lint.txt
 COPY ./requirements_test_backend.txt /var/cache/requirements_test_backend.txt
 COPY ./requirements_test_frontend.txt /var/cache/requirements_test_frontend.txt
+COPY ./requirements_docs.txt /var/cache/requirements_docs.txt
 
 ENV HISTFILE=/workspace/.bash_history \
-    PATH=/home/coder/pyvenv/bin:/usr/local/sbin:/home/coder:/usr/sbin:/usr/bin:/sbin:/bin \
+    PATH=/home/coder/.pyvenv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     PYTHONUNBUFFERED=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl jq git python3-pip python3-virtualenv shellcheck chromium make \
+    python3 python3-pip python3-virtualenv curl jq git shellcheck chromium make \
     ripgrep ca-certificates \
     podman uidmap fuse-overlayfs passt \
     && useradd --uid "$UID" --user-group --shell /bin/bash --home-dir /home/coder --create-home coder \
-    && python3 -m virtualenv /home/coder/pyvenv \
-    && /bin/bash -c "source /home/coder/pyvenv/bin/activate && python3 -m pip install -r /var/cache/requirements.txt" \
-    && /bin/bash -c "source /home/coder/pyvenv/bin/activate && python3 -m pip install -r /var/cache/requirements_build.txt" \
-    && /bin/bash -c "source /home/coder/pyvenv/bin/activate && python3 -m pip install -r /var/cache/requirements_lint.txt" \
-    && /bin/bash -c "source /home/coder/pyvenv/bin/activate && python3 -m pip install -r /var/cache/requirements_test_backend.txt" \
-    && /bin/bash -c "source /home/coder/pyvenv/bin/activate && python3 -m pip install -r /var/cache/requirements_test_frontend.txt" \
-    && chown -R coder /home/coder/pyvenv \
     && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && apt-get clean \
@@ -50,5 +45,14 @@ RUN npm install -g opencode-ai@latest
 WORKDIR /workspace
 
 USER coder
+
+RUN python3 -m virtualenv /home/coder/.pyvenv/ \
+    && /bin/bash -c "source /home/coder/.pyvenv/bin/activate \
+    && python3 -m pip install -r /var/cache/requirements.txt \
+    && python3 -m pip install -r /var/cache/requirements_build.txt \
+    && python3 -m pip install -r /var/cache/requirements_lint.txt \
+    && python3 -m pip install -r /var/cache/requirements_test_backend.txt \
+    && python3 -m pip install -r /var/cache/requirements_test_frontend.txt \
+    && python3 -m pip install -r /var/cache/requirements_docs.txt"
 
 CMD ["/usr/bin/opencode"]

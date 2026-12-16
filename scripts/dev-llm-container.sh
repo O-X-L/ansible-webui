@@ -15,6 +15,7 @@ then
   echo '### BUILDING ###'
   echo ''
   cp "${PATH_REPO}/"requirements*.txt "${PATH_REPO}/docker/"
+  cp "${PATH_REPO}/docs/requirements.txt" "${PATH_REPO}/docker/requirements_docs.txt"
   "$CONTAINER_ENGINE" build -t localhost/aw-dev-llm -f "${PATH_REPO}/docker/DockerfileDevLLM" --network=host  --build-arg UID=$(id -u) --no-cache "${PATH_REPO}/docker/"
   rm "${PATH_REPO}/docker/"requirements*.txt
 fi
