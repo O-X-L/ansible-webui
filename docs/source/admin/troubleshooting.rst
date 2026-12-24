@@ -208,6 +208,8 @@ Note: The SAML config-file is only reloaded on restart.
 
   * :code:`1113` and :code:`1114` mean you have not or mis-configured your attribute mappings
 
+  * :code:`1131 (INVALID_NEXT_URL)` means you have to add your Application-Domain as :code:`ALLOWED_REDIRECT_HOSTS: ["<YOUR-DOMAIN>"]`
+
 Note: SAML testing has been done using the `mocksaml.com <https://mocksaml.com/>`_ service
 
 

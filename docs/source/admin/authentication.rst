@@ -39,9 +39,11 @@ Setup
           # METADATA_LOCAL_FILE_PATH: '/etc/ansible-webui/saml-metadata.txt'
 
           # replace with your scheme, domain and port!
-          ASSERTION_URL: 'http://localhost:8000'
-          ENTITY_ID: 'http://localhost:8000/a/saml/acs/'
-          DEFAULT_NEXT_URL: 'http://localhost:8000/'
+          ASSERTION_URL: 'https://<YOUR-DOMAIN>:443'
+          ENTITY_ID: 'https://<YOUR-DOMAIN>:443/a/saml/acs/'
+          DEFAULT_NEXT_URL: 'https://<YOUR-DOMAIN>:443'
+          ALLOWED_REDIRECT_HOSTS:
+              - '<YOUR-DOMAIN>'
 
           CREATE_USER: true
           NEW_USER_PROFILE:

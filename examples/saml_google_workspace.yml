@@ -22,6 +22,8 @@ SAML:
     ASSERTION_URL: 'https://<YOUR-DOMAIN>'
     ENTITY_ID: 'https://<YOUR-DOMAIN>/a/saml/acs/'
     DEFAULT_NEXT_URL: 'https://<YOUR-DOMAIN>'
+    ALLOWED_REDIRECT_HOSTS:
+      - '<YOUR-DOMAIN>'
 
     METADATA_LOCAL_FILE_PATH: '/etc/ansible-webui/GoogleIDPMetadata.xml'
     CERT_FILE: '/etc/ansible-webui/Google_<DATETIME>_SAML2_0.pem'
