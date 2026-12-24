@@ -229,13 +229,16 @@
                 {getPermittedSummary(item).join(' & ')}
             </TableBodyCell>
             <TableBodyCell tdClass="{classListContent} action-btns">
-                <Button size="xs" on:click={() => {entryActions[item.id].edit = true}}><EditSolid/></Button>
+                <Button size="xs" id="perms-btn-edit-{item.id}"
+                    on:click={() => {entryActions[item.id].edit = true}}><EditSolid/></Button>
                 <Tooltip>{t('btn.edit')}</Tooltip>
 
-                <Button size="xs" on:click={() => {entryActions[item.id].clone = true}}><FileCloneSolid/></Button>
+                <Button size="xs" id="perms-btn-clone-{item.id}"
+                    on:click={() => {entryActions[item.id].clone = true}}><FileCloneSolid/></Button>
                 <Tooltip>{t('btn.clone')}</Tooltip>
 
-                <Button size="xs" on:click={() => {confirmDeletePermission(item.id, item.name)}}><TrashBinSolid/></Button>
+                <Button size="xs" id="perms-btn-delete-{item.id}"
+                    on:click={() => {confirmDeletePermission(item.id, item.name)}}><TrashBinSolid/></Button>
                 <Tooltip>{t('btn.delete')}</Tooltip>
 
                 <div class="w-0 h-0 inline">

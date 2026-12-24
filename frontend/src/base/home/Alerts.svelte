@@ -285,13 +285,16 @@
                                     <Tooltip>{t('btn.execute')}</Tooltip>
                                 </div>
                                 <div>
-                                    <Button size="xs" on:click={() => {entryActions[alertKind][item.id].edit = true}}><EditSolid/></Button>
+                                    <Button size="xs" id="alerts-btn-edit-{alertKind}-{item.id}"
+                                        on:click={() => {entryActions[alertKind][item.id].edit = true}}><EditSolid/></Button>
                                     <Tooltip>{t('btn.edit')}</Tooltip>
                 
-                                    <Button size="xs" on:click={() => {entryActions[alertKind][item.id].clone = true}}><FileCloneSolid/></Button>
+                                    <Button size="xs" id="alerts-btn-clone-{alertKind}-{item.id}"
+                                        on:click={() => {entryActions[alertKind][item.id].clone = true}}><FileCloneSolid/></Button>
                                     <Tooltip>{t('btn.clone')}</Tooltip>
                 
-                                    <Button size="xs" on:click={() => {confirmDeleteAlert(alertKind, item.id, item.name)}}><TrashBinSolid/></Button>
+                                    <Button size="xs" id="alerts-btn-delete-{alertKind}-{item.id}"
+                                        on:click={() => {confirmDeleteAlert(alertKind, item.id, item.name)}}><TrashBinSolid/></Button>
                                     <Tooltip>{t('btn.delete')}</Tooltip>
 
                                     <div class="w-0 h-0 inline">
@@ -358,13 +361,16 @@
                                 <Tooltip>{t('btn.execute')}</Tooltip>
                             </div>
                             <div>
-                                <Button size="xs" on:click={() => {entryActions.plugins[item.id].edit = true}}><EditSolid/></Button>
+                                <Button size="xs" id="alerts-btn-edit-plugin-{item.id}"
+                                    on:click={() => {entryActions.plugins[item.id].edit = true}}><EditSolid/></Button>
                                 <Tooltip>{t('btn.edit')}</Tooltip>
             
-                                <Button size="xs" on:click={() => {entryActions.plugins[item.id].clone = true}}><FileCloneSolid/></Button>
+                                <Button size="xs" id="alerts-btn-clone-plugin-{item.id}"
+                                    on:click={() => {entryActions.plugins[item.id].clone = true}}><FileCloneSolid/></Button>
                                 <Tooltip>{t('btn.clone')}</Tooltip>
             
-                                <Button size="xs" on:click={() => {confirmDeleteAlert('plugin', item.id, item.name)}}><TrashBinSolid/></Button>
+                                <Button size="xs" id="alerts-btn-delete-plugin-{item.id}"
+                                    on:click={() => {confirmDeleteAlert('plugin', item.id, item.name)}}><TrashBinSolid/></Button>
                                 <Tooltip>{t('btn.delete')}</Tooltip>
                                 <div class="w-0 h-0 inline">
                                     {#key item.id}
