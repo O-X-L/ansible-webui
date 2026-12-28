@@ -229,7 +229,8 @@
             <TableBodyCell tdClass="{classListContent} max-sm:hidden">{item.token}</TableBodyCell>
             <TableBodyCell tdClass={classListContent}>{item.comment ? item.comment : '-'}</TableBodyCell>
             <TableBodyCell tdClass="{classListContent} action-btns">
-                <Button size="xs" on:click={() => {confirmDeleteAPIKey(item.token)}}><TrashBinSolid/></Button>
+                <Button size="xs" id="apikeys-btn-delete-{item.token}"
+                    on:click={() => {confirmDeleteAPIKey(item.token)}}><TrashBinSolid/></Button>
                 <Tooltip>{t('btn.delete')}</Tooltip>
             </TableBodyCell>
         </TableBodyRow>
