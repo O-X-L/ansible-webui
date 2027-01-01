@@ -2,8 +2,8 @@ from datetime import datetime
 
 # pylint: disable=W0622
 project = 'Ansible WebUI'
-copyright = f'{datetime.now().year}, OXL'
-author = 'OXL'
+author = 'Pascal Rath'
+copyright = f'{datetime.now().year}, {author}'
 extensions = ['sphinx_immaterial']
 templates_path = ['_templates']
 exclude_patterns = []
@@ -78,27 +78,17 @@ html_theme_options = {
             "title": "Demo",
             "aliases": [],
         },
-        {
-            "version": "https://www.OXL.app",
-            "title": "About OXL",
-            "aliases": [],
-        },
     ],
     "social": [
         {
-            "icon": "fontawesome/solid/globe",
-            "link": "https://www.OXL.app",
-            "name": "About OXL",
-        },
-        {
             "icon": "fontawesome/brands/github",
             "link": "https://github.com/O-X-L",
-            "name": "OXL on GitHub",
+            "name": "GitHub",
         },
         {
             "icon": "fontawesome/brands/git-alt",
             "link": "https://codeberg.org/OXL",
-            "name": "OXL on Codeberg",
+            "name": "Codeberg",
         },
     ],
 }

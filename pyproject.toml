@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "oxl-ansible-webui"
 authors = [
-    {name = "OXL IT-Services", email = "contact@OXL.at"},
+    {name = "Pascal Rath", email = "contact@OXL.at"},
 ]
 description = "Basic WebUI for using Ansible"
 readme = "README.md"
