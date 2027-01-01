@@ -6,7 +6,7 @@ pycryptodome
 
 ## api
 djangorestframework==3.*
-djangorestframework-api-key==2.*
+djangorestframework-api-key==3.*
 drf-spectacular
 
 # scheduling
